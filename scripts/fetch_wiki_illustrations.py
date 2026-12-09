@@ -27,6 +27,13 @@ UA = {"User-Agent": "judo-cards/0.1 (illustration fetch, personal project)"}
 ARTIST = re.compile(r"hultstr", re.IGNORECASE)
 LICENSES = re.compile(r"CC BY-SA|CC BY ", re.IGNORECASE)
 
+# Techniques whose Commons illustration is the artist's own upload but not the
+# infobox image of any article (filename doesn't match the id either).
+EXTRA_FILES = {
+    "kesa-gatame": "Hon-kesa-gatame.jpg",
+    "ude-hishigi-juji-gatame": "Juji-gatame.jpg",
+}
+
 
 def api(base, params, retries=6):
     """Wikimedia rate-limits bursts; back off and retry on 429/503."""
@@ -143,7 +150,13 @@ def download(url, dest):
 def main():
     outdir = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "app/src/main/assets/techniques"
     ids = ids_from_techniques()
+    if len(sys.argv) > 2:  # optional: comma-separated ids to limit the run to
+        only = set(sys.argv[2].split(","))
+        ids = [i for i in ids if i in only]
     articles = resolve_articles(ids)
+    for tid, f in EXTRA_FILES.items():
+        if tid in ids:
+            articles[tid] = f  # the artist's own upload wins over the infobox
     usable = check_commons(articles.values())
 
     outdir.mkdir(parents=True, exist_ok=True)
