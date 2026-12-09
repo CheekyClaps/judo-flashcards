@@ -216,7 +216,7 @@ private fun TechniqueDetailDialog(
         },
         text = {
             Column {
-                TechniqueImage(technique.id, maxHeight = 180.dp)
+                TechniqueImage(technique.id, maxHeight = 240.dp)
                 Spacer(Modifier.height(10.dp))
                 Text(technique.meaning.replaceFirstChar { it.uppercase() }, fontSize = 15.sp)
                 Spacer(Modifier.height(10.dp))

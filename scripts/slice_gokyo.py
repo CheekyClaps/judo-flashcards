@@ -36,6 +36,8 @@ IDS = [
 SCALE = 10          # profiles are computed on the image at 1/SCALE size
 INK = 245           # anything darker than this counts as ink (the gi is light blue)
 PAD = 40            # px of breathing room around each cell, full-res
+LABEL_CUT = 8       # small-px cut at the band bottom: drops the printed name so
+                    # the crop is illustration-only and safe on the card front
 OUT_WIDTH = 640     # crops are downscaled to this width for the app
 
 
@@ -97,6 +99,9 @@ def main():
 
     os.makedirs(outdir, exist_ok=True)
     for r, (ry0, ry1) in enumerate(rows):
+        # The printed name lives in the bottom LABEL_CUT small-px of the band;
+        # cut it so the crop is illustration-only.
+        ry1 = ry1 - LABEL_CUT
         for c, (cx0, cx1) in enumerate(col_bands):
             # Tight ink box inside this cell, so padding is even on all sides.
             box = None
@@ -118,7 +123,7 @@ def main():
             # Bottom padding must not reach into the next row — or, on the last
             # row, into the license caption that sits ~10px below the labels.
             bottom_lim = rows[r + 1][0] * SCALE - 4 if r + 1 < len(rows) else ry1 * SCALE + 8
-            y1 = min(img.height, (box[3] + 1) * SCALE + PAD, bottom_lim)
+            y1 = min(img.height, (box[3] + 1) * SCALE + PAD, bottom_lim, (ry1) * SCALE)
             crop = img.crop((x0, y0, x1, y1))
             ratio = OUT_WIDTH / crop.width
             crop = crop.resize((OUT_WIDTH, max(1, round(crop.height * ratio))), Image.LANCZOS)

@@ -1,5 +1,6 @@
 package dev.judocards.app.ui.screens
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -24,6 +25,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -40,7 +43,7 @@ import dev.judocards.app.ui.components.GhostButton
 import dev.judocards.app.ui.components.PrimaryButton
 import dev.judocards.app.ui.components.SectionLabel
 import dev.judocards.app.ui.components.Tag
-import dev.judocards.app.ui.components.TechniqueImage
+import dev.judocards.app.ui.components.rememberTechniqueImage
 import dev.judocards.app.ui.theme.Judo
 
 /** Belts that actually have techniques in the deck (white/black are empty). */
@@ -194,29 +197,39 @@ fun FlashCard(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             if (!flipped) {
-                // FRONT: the meaning — can you recall the Japanese name?
-                Text(
-                    text = technique.meaning.replaceFirstChar { it.uppercase() },
-                    fontSize = 26.sp,
-                    fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Center,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-                Spacer(Modifier.height(10.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Tag(technique.category.display)
-                    Tag(technique.group)
+                // FRONT: the illustration alone — picture first, name on the
+                // back. No text: a well-displayed picture is the prompt.
+                val bitmap = rememberTechniqueImage(technique.id)
+                if (bitmap != null) {
+                    Image(
+                        bitmap = bitmap,
+                        contentDescription = null,
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                } else {
+                    // No illustration for this one: the meaning is the prompt.
+                    Text(
+                        text = technique.meaning.replaceFirstChar { it.uppercase() },
+                        fontSize = 26.sp,
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    Spacer(Modifier.height(10.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Tag(technique.category.display)
+                        Tag(technique.group)
+                    }
+                    Spacer(Modifier.height(16.dp))
+                    Text(
+                        text = "tap to reveal",
+                        fontSize = 12.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
-                Spacer(Modifier.height(16.dp))
-                Text(
-                    text = "tap to reveal",
-                    fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
             } else {
-                // BACK: illustration (when we have one), the Japanese name + knowledge
-                TechniqueImage(technique.id, maxHeight = 150.dp)
-                Spacer(Modifier.height(10.dp))
+                // BACK: the answer — Japanese name, meaning, knowledge.
                 Text(
                     text = technique.kanji,
                     fontSize = 34.sp,
@@ -231,6 +244,13 @@ fun FlashCard(
                     textAlign = TextAlign.Center,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = technique.meaning,
+                    fontSize = 14.sp,
+                    textAlign = TextAlign.Center,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 Spacer(Modifier.height(12.dp))
                 BeltBadge(technique.belt)
                 technique.fact?.let { fact ->
@@ -242,10 +262,10 @@ fun FlashCard(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-            }
-            if (isKnown) {
-                Spacer(Modifier.height(12.dp))
-                Tag("known", color = MaterialTheme.colorScheme.primary)
+                if (isKnown) {
+                    Spacer(Modifier.height(12.dp))
+                    Tag("known", color = MaterialTheme.colorScheme.primary)
+                }
             }
         }
     }

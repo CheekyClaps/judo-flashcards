@@ -36,10 +36,19 @@ licensing rails.
   `/wiki/O_goshi`, `/wiki/Uchi_mata`, `/wiki/Hadaka-jime`, …
 - **Gokyo-no-waza sheet** (the 40 Gokyo techniques, illustration + name per
   cell): https://commons.wikimedia.org/wiki/File:Gokyo-no-waza.jpg
-  — Mhultstrom, **CC BY-SA 3.0**. Saved as `docs/images/Gokyo-no-waza.jpg` and
-  sliced into 40 cards by `scripts/slice_gokyo.py` into
-  `app/src/main/assets/techniques/<id>.jpg`. The sheet's embedded license
-  caption is cropped out; attribution is carried in-app (home screen) and here.
+  — Mhultstrom, **CC BY-SA 3.0**. Saved as `docs/images/Gokyo-no-waza.jpg`.
+  `scripts/slice_gokyo.py` cuts it into 40 illustration-only cards in
+  `app/src/main/assets/techniques/<id>.jpg`: the printed name and the sheet's
+  embedded license caption are cropped out, so the crops are safe on the
+  flashcard front. Attribution is carried in-app (home screen) and here.
+- **Individual illustrations** — the same artist's per-technique drawings from
+  the Wikipedia technique articles (`File:Uchimata-illustration_(cropped).jpg`
+  & co., Michael Hultström, CC BY-SA 3.0).
+  `scripts/fetch_wiki_illustrations.py` resolves every technique id to its
+  article, checks the artist + license on Commons and downloads the Hultström
+  ones over the sheet crops for the same techniques. Name-free pictures are
+  what let the illustration sit on the **front** of the flashcard; the answer
+  (kanji, romaji, meaning, the fact) stays on the back.
 - Wikimedia Commons categories (image pools):
   - https://commons.wikimedia.org/wiki/Category:Judo_techniques
   - https://commons.wikimedia.org/wiki/Category:Judo_Nage-waza

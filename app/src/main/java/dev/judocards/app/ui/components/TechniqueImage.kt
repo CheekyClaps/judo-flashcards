@@ -15,9 +15,11 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /**
- * The Gokyo-sheet illustration for a technique, from assets/techniques/<id>.jpg.
- * Only the 40 Gokyo-no-waza have one today; everything else returns null and the
- * callers simply show no picture. Source: Wikimedia Commons, CC BY-SA 3.0.
+ * The technique illustration, from assets/techniques/<id>.jpg. The individual
+ * files carry no printed name (unlike the Gokyo sheet cells), so they are safe
+ * on the flashcard front. Only techniques with a Commons illustration have
+ * one; everything else returns null and the callers show no picture.
+ * Source: Michael Hultström, CC BY-SA 3.0, Wikimedia Commons.
  */
 @Composable
 fun rememberTechniqueImage(id: String): ImageBitmap? {
