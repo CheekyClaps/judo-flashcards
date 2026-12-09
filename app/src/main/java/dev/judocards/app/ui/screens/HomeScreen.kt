@@ -141,6 +141,11 @@ fun HomeScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
             fontSize = 12.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        Text(
+            text = "Illustrations: Mhultstrom, CC BY-SA 3.0, Wikimedia Commons.",
+            fontSize = 11.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
         Spacer(Modifier.height(16.dp))
     }
 }

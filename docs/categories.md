@@ -55,7 +55,7 @@ status        complete | incomplete
 
 | Category | Names | Video | Picture | Dutch | Fact | Verdict |
 |---|---|---|---|---|---|---|
-| Nage-waza (68) | ✅ all | ✅ Kodokan playlist | ⚠️ per-technique check needed | ⚠️ partial | ⚠️ mostly missing | research |
+| Nage-waza (68) | ✅ all | ✅ Kodokan playlist | 40/68 — Gokyo sheet, sliced (CC BY-SA 3.0) | ⚠️ partial | ⚠️ mostly missing | research |
 | Katame-waza (32) | ✅ all | ✅ Kodokan playlist | ⚠️ partial | ✅ JBN terms known | ⚠️ partial | research |
 | Kata | ✅ Nage- & Katame-no-kata verified | ⚠️ Kodokan channel has kata videos | ⚠️ | ⚠️ | ⚠️ | research |
 | Old-school | ✅ documented | ✅ (leg grabs in playlist) | ⚠️ | n/a | ✅ rule history solid | research |

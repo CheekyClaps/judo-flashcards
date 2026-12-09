@@ -40,6 +40,7 @@ import dev.judocards.app.ui.components.GhostButton
 import dev.judocards.app.ui.components.PrimaryButton
 import dev.judocards.app.ui.components.SectionLabel
 import dev.judocards.app.ui.components.Tag
+import dev.judocards.app.ui.components.TechniqueImage
 import dev.judocards.app.ui.theme.Judo
 
 /** Belts that actually have techniques in the deck (white/black are empty). */
@@ -213,7 +214,9 @@ fun FlashCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             } else {
-                // BACK: the Japanese name + cool knowledge
+                // BACK: illustration (when we have one), the Japanese name + knowledge
+                TechniqueImage(technique.id, maxHeight = 150.dp)
+                Spacer(Modifier.height(10.dp))
                 Text(
                     text = technique.kanji,
                     fontSize = 34.sp,

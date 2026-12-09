@@ -39,6 +39,7 @@ import dev.judocards.app.ui.components.CardShell
 import dev.judocards.app.ui.components.FilterChip
 import dev.judocards.app.ui.components.SectionLabel
 import dev.judocards.app.ui.components.Tag
+import dev.judocards.app.ui.components.TechniqueImage
 
 private val refBelts = listOf(Belt.NONE, Belt.YELLOW, Belt.ORANGE, Belt.GREEN, Belt.BLUE, Belt.BROWN)
 
@@ -215,6 +216,8 @@ private fun TechniqueDetailDialog(
         },
         text = {
             Column {
+                TechniqueImage(technique.id, maxHeight = 180.dp)
+                Spacer(Modifier.height(10.dp))
                 Text(technique.meaning.replaceFirstChar { it.uppercase() }, fontSize = 15.sp)
                 Spacer(Modifier.height(10.dp))
                 BeltBadge(technique.belt)

@@ -34,6 +34,12 @@ licensing rails.
   https://en.wikipedia.org/wiki/List_of_judo_techniques
 - Individual technique articles — most carry a photo:
   `/wiki/O_goshi`, `/wiki/Uchi_mata`, `/wiki/Hadaka-jime`, …
+- **Gokyo-no-waza sheet** (the 40 Gokyo techniques, illustration + name per
+  cell): https://commons.wikimedia.org/wiki/File:Gokyo-no-waza.jpg
+  — Mhultstrom, **CC BY-SA 3.0**. Saved as `docs/images/Gokyo-no-waza.jpg` and
+  sliced into 40 cards by `scripts/slice_gokyo.py` into
+  `app/src/main/assets/techniques/<id>.jpg`. The sheet's embedded license
+  caption is cropped out; attribution is carried in-app (home screen) and here.
 - Wikimedia Commons categories (image pools):
   - https://commons.wikimedia.org/wiki/Category:Judo_techniques
   - https://commons.wikimedia.org/wiki/Category:Judo_Nage-waza
