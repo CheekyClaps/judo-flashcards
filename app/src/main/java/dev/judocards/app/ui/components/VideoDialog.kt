@@ -75,8 +75,14 @@ private fun webviewPlaying(ctx: Context, videoId: String): WebView =
     WebView(ctx).apply {
         settings.javaScriptEnabled = true
         settings.mediaPlaybackRequiresUserGesture = false
+        // The default WebView UA carries a "wv" marker that makes YouTube
+        // serve a degraded player; present as a normal mobile browser and
+        // load the watch page (full player) instead of the embed iframe.
+        settings.userAgentString =
+            "Mozilla/5.0 (Linux; Android 14; Pixel 8a) AppleWebKit/537.36 " +
+                "(KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36"
         webViewClient = WebViewClient()
-        loadUrl("https://www.youtube.com/embed/$videoId?autoplay=1")
+        loadUrl("https://m.youtube.com/watch?v=$videoId")
     }
 
 /** Hands a link to the browser / the YouTube app. */
