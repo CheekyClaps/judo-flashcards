@@ -1,0 +1,79 @@
+# Judo Flashcards
+
+A flashcard app to learn the Japanese names of judo techniques — and to discover
+the techniques you don't know yet.
+
+## Goal
+
+- Learn every technique by its Japanese name (romaji + kanji).
+- "Checkout" flow: browse categories and find moves you haven't learned yet.
+- Clear pictures, in the style shown on Wikipedia (Wikimedia Commons, CC-licensed).
+- Video references from the official Kodokan YouTube channel (all 100 techniques).
+- Dutch grading context: what the Judo Bond Nederland (JBN) expects per belt.
+- Categories: nage-waza, ne-waza/katame-waza, kata, old-school judo (leg grabs), ukemi.
+- **A category is only published when it is complete** — every reference material
+  present for every technique in it (see `docs/categories.md`).
+- Opening a move in the overview shows cool knowledge about the move.
+
+## Docs
+
+| file | what's in it |
+|---|---|
+| `docs/techniques.md` | The moves: full Kodokan catalog (68 nage-waza, 32 katame-waza, forbidden, leg grabs, kata, ukemi) with kanji and meanings |
+| `docs/references.md` | The libraries: every source (Kodokan site + YouTube, Wikipedia/Commons, JBN, Judo Encyclopedie) and what it provides |
+| `docs/categories.md` | App categories, the completeness rule, and the technique data model |
+| `docs/grading.md` | JBN belt system and the official technique requirements per kyu grade |
+| `docs/ui-style.md` | The UI style copied from the Dirty Sets app (palette, shapes, components, hard rules) |
+
+## Status
+
+v1 app built and running on device (Pixel 8a, Android 17). Kotlin + Jetpack
+Compose + Material 3 Expressive, the Dirty Sets theme and component set
+(`docs/ui-style.md`). No backend: the deck ships in the APK, progress and test
+history live in one JSON file in app-private storage.
+
+What's in v1:
+
+- **Home** — progress (known / 112), per-category breakdown, quick start.
+- **Flashcards** — deck per belt (cumulative, JBN mapping) or all belts, plus a
+  category filter; tap to flip (meaning → kanji/romaji + a fact); "still
+  learning" / "got it" marks cards.
+- **Reference** — all 112 cards, filterable by belt, category and old-school
+  (leg grabs / banned / retired); opening a card shows the knowledge panel.
+- **Test** — multiple choice, 15 / 50 / 100 questions, belt-scoped, with
+  per-belt grading and a review list of the ones you missed.
+
+Data: 112 cards = 68 nage-waza (5 Gokyo groups + 8 habukareta + 20 shinmeisho),
+32 katame-waza, 5 ukemi, 7 kata. Belt mapping from `docs/grading.md` (JBN kyu
+exam guidelines), guarded by unit tests in `app/src/test/`.
+
+Next steps:
+
+1. Pictures + video links per technique (the completeness rule in
+   `docs/categories.md` gates publishing a category until they're all in).
+2. Dutch terms (JBN) on the cards where they exist.
+3. SRS-style reordering of the flashcard deck (currently plain order).
+
+## Build & run
+
+```sh
+scripts/build.sh    # assemble the debug APK (cached Gradle, no wrapper needed)
+scripts/test.sh     # JVM unit tests
+scripts/install.sh  # build + install + launch on the connected phone
+```
+
+Requires an Android SDK (`~/Android/Sdk`) and, for install, a phone with USB
+debugging on. Stack: AGP 9.5 / Kotlin 2.4 / Compose BOM 2026.09 / minSdk 26.
+
+## Research notes
+
+- Official technique list: Kodokan "Names of Judo Techniques" (100 waza:
+  68 nage + 32 katame, 2017 revision). Cross-checked against Wikipedia's
+  "List of Kodokan judo techniques" and the British Judo IJF/Kodokan
+  classification PDF.
+- Kodokan YouTube channel: https://www.youtube.com/channel/UCtF6tu7GuZYkZzht5MIv8UQ
+  — "KODOKAN × IJF ACADEMY 100 Techniques" playlist covers every official technique.
+- JBN kyu exam guidelines (official PDF, Nationale Graden Commissie, 16 Nov 2000):
+  https://jbn.nl/media/6245-Kyu-Examenrichtlijnen-judo
+- Nage-no-kata and Katame-no-kata contents verified against the Kodokan kata
+  textbook PDFs (kodokan.org).

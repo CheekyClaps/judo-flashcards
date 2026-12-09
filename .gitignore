@@ -1,0 +1,13 @@
+# Built with Gradle / Android SDK
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+# any build/ dir, at any level (root and app/build)
+build/
+/captures
+.externalNativeBuild
+.cxx
+# Kotlin build artifacts
+.kotlin

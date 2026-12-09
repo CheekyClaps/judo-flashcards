@@ -1,0 +1,68 @@
+package dev.judocards.app.data
+
+import kotlinx.serialization.Serializable
+
+/**
+ * JBN belt ladder. `rank` increases as a judoka advances, so a deck for belt X
+ * is every technique whose belt rank is <= X's rank (cumulative — exactly what
+ * a student at that grade is expected to know). [Belt.NONE] is for techniques
+ * the kyu exams never ask for: advanced, retired, forbidden, or kata-only waza.
+ */
+@Serializable
+enum class Belt(val label: String, val kyu: String, val rank: Int) {
+    NONE("no grade", "", -1),
+    WHITE("white", "6e kyu", 0),
+    YELLOW("yellow", "5e kyu", 1),
+    ORANGE("orange", "4e kyu", 2),
+    GREEN("green", "3e kyu", 3),
+    BLUE("blue", "2e kyu", 4),
+    BROWN("brown", "1e kyu", 5),
+    BLACK("black", "1e dan", 6),
+}
+
+/** Top-level category, used for the reference-page category filter. Named in Japanese. */
+enum class Category(val label: String, val kanji: String) {
+    NAGE("Nage-waza", "投技"),
+    KATAME("Katame-waza", "固技"),
+    KATA("Kata", "形"),
+    UKEMI("Ukemi", "受け身"),
+    ;
+
+    /** Romaji + kanji, e.g. "Nage-waza 投技" — for rows and tags with room to spare. */
+    val display: String get() = "$label $kanji"
+}
+
+/** Cross-cutting markers. LEG_GRAB / FORBIDDEN / RETIRED drive the "old school" filter. */
+enum class TechFlag { LEG_GRAB, FORBIDDEN, RETIRED, NEW_2017 }
+
+@Serializable
+data class Technique(
+    val id: String,
+    val romaji: String,
+    val kanji: String,
+    val meaning: String,
+    val category: Category,
+    /** Sub-group: Gokyo group for throws, osaekomi/shime/kansetsu for ground, etc. */
+    val group: String,
+    val belt: Belt = Belt.NONE,
+    val flags: Set<TechFlag> = emptySet(),
+    /** One piece of cool knowledge, shown when the card is opened. */
+    val fact: String? = null,
+) {
+    val isOldSchool: Boolean
+        get() = flags.any { it == TechFlag.LEG_GRAB || it == TechFlag.FORBIDDEN || it == TechFlag.RETIRED }
+}
+
+/** A deck selection: a belt scope (cumulative) and/or a category, or everything. */
+data class DeckFilter(
+    val belt: Belt = Belt.NONE, // Belt.NONE here means "all belts"
+    val category: Category? = null, // null means "all categories"
+    val oldSchoolOnly: Boolean = false,
+) {
+    fun matches(t: Technique): Boolean {
+        if (oldSchoolOnly && !t.isOldSchool) return false
+        if (category != null && t.category != category) return false
+        if (belt != Belt.NONE && (t.belt.rank < 0 || t.belt.rank > belt.rank)) return false
+        return true
+    }
+}

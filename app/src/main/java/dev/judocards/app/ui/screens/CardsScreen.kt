@@ -1,0 +1,249 @@
+package dev.judocards.app.ui.screens
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import dev.judocards.app.data.Belt
+import dev.judocards.app.data.Category
+import dev.judocards.app.data.Store
+import dev.judocards.app.data.Technique
+import dev.judocards.app.data.Techniques
+import dev.judocards.app.ui.components.BeltBadge
+import dev.judocards.app.ui.components.CardShell
+import dev.judocards.app.ui.components.FilterChip
+import dev.judocards.app.ui.components.GhostButton
+import dev.judocards.app.ui.components.PrimaryButton
+import dev.judocards.app.ui.components.SectionLabel
+import dev.judocards.app.ui.components.Tag
+import dev.judocards.app.ui.theme.Judo
+
+/** Belts that actually have techniques in the deck (white/black are empty). */
+private val deckBelts = listOf(Belt.NONE, Belt.YELLOW, Belt.ORANGE, Belt.GREEN, Belt.BLUE, Belt.BROWN)
+
+private fun beltLabel(belt: Belt) = if (belt == Belt.NONE) "all belts" else belt.label
+
+@Composable
+fun CardsScreen(store: Store, modifier: Modifier = Modifier) {
+    val state by store.state.collectAsState()
+    val known = state.known
+
+    var belt by remember { mutableStateOf(Belt.NONE) }
+    var category by remember { mutableStateOf<Category?>(null) }
+    var index by remember { mutableIntStateOf(0) }
+    var flipped by remember { mutableStateOf(false) }
+
+    val deck = remember(belt, category) {
+        Techniques.all.filter { t ->
+            if (category != null && t.category != category) return@filter false
+            if (belt != Belt.NONE && (t.belt.rank < 0 || t.belt.rank > belt.rank)) return@filter false
+            true
+        }
+    }
+
+    // Clamp the index whenever the deck shrinks.
+    val safeIndex = index.coerceIn(0, (deck.size - 1).coerceAtLeast(0))
+    val card = deck.getOrNull(safeIndex)
+    val deckKnown = deck.count { known.contains(it.id) }
+
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(
+            text = "Flashcards",
+            fontSize = 26.sp,
+            fontWeight = FontWeight.Black,
+            color = MaterialTheme.colorScheme.primary,
+        )
+
+        // Belt filter
+        SectionLabel("BELT")
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(deckBelts) { b ->
+                FilterChip(
+                    label = beltLabel(b),
+                    selected = belt == b,
+                    onClick = { belt = b; index = 0; flipped = false },
+                )
+            }
+        }
+
+        // Category filter
+        SectionLabel("CATEGORY")
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(Category.entries) { c ->
+                FilterChip(
+                    label = c.label,
+                    selected = category == c,
+                    onClick = { category = if (category == c) null else c; index = 0; flipped = false },
+                )
+            }
+        }
+
+        if (card == null) {
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Text(
+                    text = "No cards match this filter.",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            return@Column
+        }
+
+        // Deck stats
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = "${safeIndex + 1} / ${deck.size}",
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Text(
+                text = "$deckKnown known in this deck",
+                fontSize = 12.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+
+        // The card
+        FlashCard(
+            technique = card,
+            isKnown = known.contains(card.id),
+            flipped = flipped,
+            onFlip = { flipped = !flipped },
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f),
+        )
+
+        // Actions
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            GhostButton(
+                label = "still learning",
+                onClick = {
+                    store.setKnown(card.id, false)
+                    index = (safeIndex + 1) % deck.size
+                    flipped = false
+                },
+                modifier = Modifier.weight(1f),
+            )
+            PrimaryButton(
+                label = "got it",
+                onClick = {
+                    store.setKnown(card.id, true)
+                    index = (safeIndex + 1) % deck.size
+                    flipped = false
+                },
+                modifier = Modifier.weight(1f),
+            )
+        }
+    }
+}
+
+@Composable
+fun FlashCard(
+    technique: Technique,
+    isKnown: Boolean,
+    flipped: Boolean,
+    onFlip: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    CardShell(
+        modifier = modifier.heightIn(min = 320.dp),
+        shape = Judo.Notch,
+        container = MaterialTheme.colorScheme.surfaceContainerHigh,
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .clickable(onClick = onFlip)
+                .padding(vertical = 8.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            if (!flipped) {
+                // FRONT: the meaning — can you recall the Japanese name?
+                Text(
+                    text = technique.meaning.replaceFirstChar { it.uppercase() },
+                    fontSize = 26.sp,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+                Spacer(Modifier.height(10.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Tag(technique.category.display)
+                    Tag(technique.group)
+                }
+                Spacer(Modifier.height(16.dp))
+                Text(
+                    text = "tap to reveal",
+                    fontSize = 12.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            } else {
+                // BACK: the Japanese name + cool knowledge
+                Text(
+                    text = technique.kanji,
+                    fontSize = 34.sp,
+                    fontWeight = FontWeight.Black,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text = technique.romaji,
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+                Spacer(Modifier.height(12.dp))
+                BeltBadge(technique.belt)
+                technique.fact?.let { fact ->
+                    Spacer(Modifier.height(14.dp))
+                    Text(
+                        text = fact,
+                        fontSize = 13.sp,
+                        textAlign = TextAlign.Center,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            if (isKnown) {
+                Spacer(Modifier.height(12.dp))
+                Tag("known", color = MaterialTheme.colorScheme.primary)
+            }
+        }
+    }
+}
