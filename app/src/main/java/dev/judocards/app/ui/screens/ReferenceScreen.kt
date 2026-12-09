@@ -39,7 +39,16 @@ import dev.judocards.app.ui.components.CardShell
 import dev.judocards.app.ui.components.FilterChip
 import dev.judocards.app.ui.components.SectionLabel
 import dev.judocards.app.ui.components.Tag
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.platform.LocalContext
+import dev.judocards.app.data.Credits
+import dev.judocards.app.data.Links
+import dev.judocards.app.ui.components.GhostButton
 import dev.judocards.app.ui.components.TechniqueImage
+import dev.judocards.app.ui.components.VideoDialog
+import dev.judocards.app.ui.components.openUrl
+import dev.judocards.app.ui.components.rememberTechniqueImage
 
 private val refBelts = listOf(Belt.NONE, Belt.YELLOW, Belt.ORANGE, Belt.GREEN, Belt.BLUE, Belt.BROWN)
 
@@ -195,6 +204,11 @@ private fun TechniqueDetailDialog(
     onToggleKnown: () -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val context = LocalContext.current
+    var playing by remember { mutableStateOf(false) }
+    val hasPicture = rememberTechniqueImage(technique.id) != null
+    val credit = Credits.byId[technique.id] ?: if (hasPicture) Credits.hultstrom else null
+
     AlertDialog(
         onDismissRequest = onDismiss,
         shape = MaterialTheme.shapes.extraLargeIncreased,
@@ -215,8 +229,17 @@ private fun TechniqueDetailDialog(
             }
         },
         text = {
-            Column {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 TechniqueImage(technique.id, maxHeight = 240.dp)
+                credit?.let { c ->
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        text = "${c.author}, ${c.license}",
+                        fontSize = 11.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.clickable { openUrl(context, c.url) },
+                    )
+                }
                 Spacer(Modifier.height(10.dp))
                 Text(technique.meaning.replaceFirstChar { it.uppercase() }, fontSize = 15.sp)
                 Spacer(Modifier.height(10.dp))
@@ -233,7 +256,39 @@ private fun TechniqueDetailDialog(
                     Spacer(Modifier.height(12.dp))
                     Text(fact, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 14.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Links.wikiUrl(technique.id)?.let { url ->
+                        GhostButton(
+                            label = "Wikipedia",
+                            onClick = { openUrl(context, url) },
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                    Links.videoUrl(technique.id)?.let { id ->
+                        GhostButton(
+                            label = "YouTube",
+                            onClick = { openUrl(context, "https://www.youtube.com/watch?v=$id") },
+                            modifier = Modifier.weight(1f),
+                        )
+                        GhostButton(
+                            label = "play in app",
+                            onClick = { playing = true },
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                }
             }
         },
     )
+
+    if (playing) {
+        Links.videoUrl(technique.id)?.let { id ->
+            VideoDialog(videoId = id, onDismiss = { playing = false })
+        }
+    }
 }

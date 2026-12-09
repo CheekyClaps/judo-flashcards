@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- No internet permission: the deck lives on this device. Videos are
-         linked out to the Kodokan / JBN channels, never downloaded. -->
+    <!-- The deck lives on this device; the only network use is opening
+         reference links and playing the Kodokan videos in-app. -->
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:name=".JudoApp"

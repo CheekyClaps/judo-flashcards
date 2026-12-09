@@ -142,7 +142,9 @@ fun HomeScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Text(
-            text = "Illustrations: Mhultstrom, CC BY-SA 3.0, Wikimedia Commons.",
+            text = "Pictures: Michael Hultström (CC BY-SA 3.0) and Wikipedia " +
+                "contributors (CC BY / CC BY-SA / CC0); each picture's credit " +
+                "is shown on its card.",
             fontSize = 11.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
