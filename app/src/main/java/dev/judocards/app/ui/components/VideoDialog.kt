@@ -7,21 +7,35 @@ import android.net.Uri
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 
 /**
  * Plays a technique video in-app: a YouTube embed in a 16:9 dialog. The deck
  * itself stays offline; this is the only thing that touches the network.
+ *
+ * Hardened WebViews (GrapheneOS ships Vanadium) can load the embed page yet
+ * never paint the player, hence the always-visible escape hatch.
  */
 @Composable
-fun VideoDialog(videoId: String, onDismiss: () -> Unit) {
+fun VideoDialog(videoId: String, watchUrl: String, onDismiss: () -> Unit) {
+    val context = LocalContext.current
     Dialog(onDismissRequest = onDismiss) {
         Box(
             modifier = Modifier
@@ -36,6 +50,22 @@ fun VideoDialog(videoId: String, onDismiss: () -> Unit) {
                 },
                 onRelease = { it.destroy() },
             )
+            Box(
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(8.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(Color(0xCC000000))
+                    .clickable { openUrl(context, watchUrl) }
+                    .padding(horizontal = 10.dp, vertical = 6.dp),
+            ) {
+                Text(
+                    text = "open in browser",
+                    color = Color.White,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
         }
     }
 }

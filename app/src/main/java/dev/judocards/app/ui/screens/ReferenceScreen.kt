@@ -44,7 +44,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.platform.LocalContext
 import dev.judocards.app.data.Credits
 import dev.judocards.app.data.Links
-import dev.judocards.app.ui.components.GhostButton
 import dev.judocards.app.ui.components.TechniqueImage
 import dev.judocards.app.ui.components.VideoDialog
 import dev.judocards.app.ui.components.openUrl
@@ -263,23 +262,15 @@ private fun TechniqueDetailDialog(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Links.wikiUrl(technique.id)?.let { url ->
-                        GhostButton(
-                            label = "Wikipedia",
-                            onClick = { openUrl(context, url) },
-                            modifier = Modifier.weight(1f),
-                        )
+                        FilterChip(label = "wiki-pedia", selected = false, onClick = { openUrl(context, url) })
                     }
                     Links.videoUrl(technique.id)?.let { id ->
-                        GhostButton(
-                            label = "YouTube",
+                        FilterChip(
+                            label = "you-tube",
+                            selected = false,
                             onClick = { openUrl(context, "https://www.youtube.com/watch?v=$id") },
-                            modifier = Modifier.weight(1f),
                         )
-                        GhostButton(
-                            label = "play in app",
-                            onClick = { playing = true },
-                            modifier = Modifier.weight(1f),
-                        )
+                        FilterChip(label = "play in app", selected = false, onClick = { playing = true })
                     }
                 }
             }
@@ -287,8 +278,12 @@ private fun TechniqueDetailDialog(
     )
 
     if (playing) {
-        Links.videoUrl(technique.id)?.let { id ->
-            VideoDialog(videoId = id, onDismiss = { playing = false })
+        Links.video[technique.id]?.let { id ->
+            VideoDialog(
+                videoId = id,
+                watchUrl = "https://www.youtube.com/watch?v=$id",
+                onDismiss = { playing = false },
+            )
         }
     }
 }
