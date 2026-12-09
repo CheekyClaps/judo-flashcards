@@ -3,6 +3,8 @@ package dev.judocards.app.ui.screens
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -196,6 +198,7 @@ private fun TechniqueRow(technique: Technique, isKnown: Boolean, onClick: () -> 
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun TechniqueDetailDialog(
     technique: Technique,
@@ -255,18 +258,21 @@ private fun TechniqueDetailDialog(
                     Spacer(Modifier.height(12.dp))
                     Text(fact, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                Row(
+                // FlowRow so a chip that doesn't fit moves to the next line
+                // whole, instead of its label breaking mid-word.
+                FlowRow(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 14.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Links.wikiUrl(technique.id)?.let { url ->
-                        FilterChip(label = "wiki-pedia", selected = false, onClick = { openUrl(context, url) })
+                        FilterChip(label = "wikipedia", selected = false, onClick = { openUrl(context, url) })
                     }
                     Links.videoUrl(technique.id)?.let { id ->
                         FilterChip(
-                            label = "you-tube",
+                            label = "youtube",
                             selected = false,
                             onClick = { openUrl(context, "https://www.youtube.com/watch?v=$id") },
                         )
