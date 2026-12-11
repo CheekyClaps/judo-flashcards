@@ -1,5 +1,6 @@
 package dev.judocards.app.ui.screens
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -10,6 +11,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.lazy.LazyRow
@@ -25,6 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -38,6 +41,7 @@ import dev.judocards.app.ui.components.FilterChip
 import dev.judocards.app.ui.components.GhostButton
 import dev.judocards.app.ui.components.PrimaryButton
 import dev.judocards.app.ui.components.SectionLabel
+import dev.judocards.app.ui.components.rememberTechniqueImage
 import java.time.LocalDate
 
 private enum class Phase { SETUP, TESTING, RESULTS }
@@ -187,17 +191,37 @@ fun TestScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
                     )
 
                     CardShell(shape = MaterialTheme.shapes.largeIncreased) {
-                        Text(
-                            text = q.technique.meaning.replaceFirstChar { it.uppercase() },
-                            fontSize = 24.sp,
-                            fontWeight = FontWeight.Bold,
-                        )
-                        Spacer(Modifier.height(4.dp))
-                        Text(
-                            text = "Which Japanese name is it?",
-                            fontSize = 13.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                        // The prompt is the picture when one exists (the stills
+                        // are cropped name-free); the meaning is the fallback.
+                        val bitmap = rememberTechniqueImage(q.technique.id)
+                        if (bitmap != null) {
+                            Image(
+                                bitmap = bitmap,
+                                contentDescription = null,
+                                contentScale = ContentScale.Fit,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .heightIn(max = 260.dp),
+                            )
+                            Spacer(Modifier.height(6.dp))
+                            Text(
+                                text = "What is this called?",
+                                fontSize = 13.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        } else {
+                            Text(
+                                text = q.technique.meaning.replaceFirstChar { it.uppercase() },
+                                fontSize = 24.sp,
+                                fontWeight = FontWeight.Bold,
+                            )
+                            Spacer(Modifier.height(4.dp))
+                            Text(
+                                text = "Which Japanese name is it?",
+                                fontSize = 13.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                     }
 
                     q.options.forEachIndexed { i, option ->

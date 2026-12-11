@@ -1,5 +1,6 @@
 package dev.judocards.app.ui.screens
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -26,13 +28,16 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalContext
 import dev.judocards.app.data.Category
 import dev.judocards.app.data.Store
 import dev.judocards.app.data.Techniques
+import dev.judocards.app.data.Trivia
 import dev.judocards.app.ui.components.CardShell
 import dev.judocards.app.ui.components.GhostButton
 import dev.judocards.app.ui.components.PrimaryButton
 import dev.judocards.app.ui.components.SectionLabel
+import dev.judocards.app.ui.components.openUrl
 import dev.judocards.app.ui.theme.slotFor
 import java.time.LocalTime
 
@@ -57,6 +62,7 @@ fun HomeScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
     val knownCount = known.size
     val greeting = slotFor(LocalTime.now().hour).greeting
     var showCredits by remember { mutableStateOf(false) }
+    var showTrivia by remember { mutableStateOf(false) }
 
     Column(
         modifier = modifier
@@ -147,6 +153,7 @@ fun HomeScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
             fontSize = 12.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        GhostButton(label = "did you know", onClick = { showTrivia = true })
         GhostButton(label = "credits & about", onClick = { showCredits = true })
         Spacer(Modifier.height(16.dp))
     }
@@ -154,6 +161,73 @@ fun HomeScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
     if (showCredits) {
         CreditsDialog(onDismiss = { showCredits = false })
     }
+    if (showTrivia) {
+        DidYouKnowDialog(onDismiss = { showTrivia = false })
+    }
+}
+
+/** The infotainment section: ranked high-percentage throws + a featured watch. */
+@Composable
+private fun DidYouKnowDialog(onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        shape = MaterialTheme.shapes.extraLargeIncreased,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        confirmButton = {
+            TextButton(onClick = onDismiss) {
+                Text("CLOSE", fontWeight = FontWeight.Bold)
+            }
+        },
+        title = {
+            Text(
+                text = "Did you know?",
+                fontWeight = FontWeight.Black,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        },
+        text = {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(
+                    text = "Top 15 high-percentage throws — what to drill first:",
+                    fontSize = 13.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Trivia.topThrows.forEachIndexed { i, t ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text(
+                            text = "${i + 1}",
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Black,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.width(24.dp),
+                        )
+                        Column {
+                            Text("${t.romaji} · ${t.kanji}", fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                            Text(
+                                t.why,
+                                fontSize = 13.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text = "A classic to watch — Toshihiko Koga's divine (ippon) seoi-nage. " +
+                        "Tap to open it on YouTube.",
+                    fontSize = 14.sp,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.clickable {
+                        openUrl(context, "https://www.youtube.com/watch?v=vgMxjmtPxRk")
+                    },
+                )
+            }
+        },
+    )
 }
 
 /** The thank-you + passion-project explainer (user request: a credits section). */
@@ -187,9 +261,10 @@ private fun CreditsDialog(onDismiss: () -> Unit) {
                     fontSize = 14.sp,
                 )
                 Text(
-                    text = "Thank you to the Kodokan for the mastery and the examples: their " +
-                        "demonstrations are the clearly best examples of the techniques on " +
-                        "the internet.",
+                    text = "Thank you to the Kodokan for the mastery and the examples. The " +
+                        "Kodokan is the best in the world, and the time and effort they take " +
+                        "to show it to the world is extraordinary — their demonstrations are " +
+                        "the clearly best examples of the techniques on the internet.",
                     fontSize = 14.sp,
                 )
                 Text(
