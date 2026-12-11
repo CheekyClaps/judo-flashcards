@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- No internet permission: the deck lives on this device and every
-         link opens in the browser via an intent. -->
+    <!-- Internet is used for ONE thing: the alpha update check against the
+         GitHub releases API (UpdateChecker). The deck still lives on this
+         device and every content link opens in the browser via an intent. -->
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:name=".JudoApp"
@@ -22,6 +24,17 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Hands a downloaded update APK to the system installer. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
     </application>
 
 </manifest>

@@ -139,4 +139,13 @@
     <!-- shared -->
     <string name="common_close">CLOSE</string>
     <string name="common_cancel">CANCEL</string>
+
+    <!-- alpha update check -->
+    <string name="update_title">New alpha available</string>
+    <string name="update_body">%1$s is out — you have %2$s. Download and install it?</string>
+    <string name="update_download">download &amp; install</string>
+    <string name="update_notnow">not now</string>
+    <string name="update_downloading">Downloading…</string>
+    <string name="update_needs_perm">Android needs permission to install unknown apps — allow it for Judo Cards on the next screen, then tap again.</string>
+    <string name="update_failed">Download failed — check the connection and try again.</string>
 </resources>

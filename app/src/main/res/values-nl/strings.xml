@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- The app name is the same in Dutch. -->
+    <string name="app_name">Judo Cards</string>
+
     <!-- nav -->
     <string name="nav_home">HOME</string>
     <string name="nav_cards">LEERCARDS</string>
@@ -137,4 +140,13 @@
     <!-- shared -->
     <string name="common_close">SLUITEN</string>
     <string name="common_cancel">ANNULEREN</string>
+
+    <!-- alpha update check -->
+    <string name="update_title">Nieuwe alpha beschikbaar</string>
+    <string name="update_body">%1$s is uit — jij hebt %2$s. Downloaden en installeren?</string>
+    <string name="update_download">downloaden &amp; installeren</string>
+    <string name="update_notnow">niet nu</string>
+    <string name="update_downloading">Downloaden…</string>
+    <string name="update_needs_perm">Android heeft toestemming nodig om onbekende apps te installeren — sta dit toe voor Judo Cards op het volgende scherm en tik daarna nog eens.</string>
+    <string name="update_failed">Download mislukt — controleer de verbinding en probeer het opnieuw.</string>
 </resources>

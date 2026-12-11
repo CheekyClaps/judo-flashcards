@@ -1,6 +1,9 @@
 package dev.judocards.app.ui.screens
 
 import android.app.Activity
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,10 +20,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.core.content.FileProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -31,16 +37,22 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.judocards.app.LocaleHelper
 import dev.judocards.app.R
+import dev.judocards.app.BuildConfig
 import dev.judocards.app.data.Category
 import dev.judocards.app.data.Store
 import dev.judocards.app.data.Techniques
 import dev.judocards.app.data.ThemeMode
+import dev.judocards.app.data.UpdateChecker
 import dev.judocards.app.ui.components.CardShell
 import dev.judocards.app.ui.components.FilterChip
 import dev.judocards.app.ui.components.GhostButton
 import dev.judocards.app.ui.components.PrimaryButton
 import dev.judocards.app.ui.components.SectionLabel
 import dev.judocards.app.ui.theme.slotFor
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
 import java.time.LocalTime
 
 /** Tab indices, matching the order in App.kt. */
@@ -66,6 +78,16 @@ fun HomeScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
     var showCredits by remember { mutableStateOf(false) }
     var showTheme by remember { mutableStateOf(false) }
     var showLang by remember { mutableStateOf(false) }
+    var update by remember { mutableStateOf<UpdateChecker.Latest?>(null) }
+    var updateStatus by remember { mutableStateOf(UpdateStatus.IDLE) }
+    val scope = rememberCoroutineScope()
+    val context = LocalContext.current
+
+    // One silent alpha-update check per launch; offline just means no check.
+    LaunchedEffect(Unit) {
+        val latest = withContext(Dispatchers.IO) { UpdateChecker.latest() }
+        if (latest != null && UpdateChecker.isNewer(latest.versionName)) update = latest
+    }
 
     Column(
         modifier = modifier
@@ -186,6 +208,110 @@ fun HomeScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
     if (showLang) {
         LanguageDialog(onDismiss = { showLang = false })
     }
+    val latest = update
+    if (latest != null) {
+        UpdateDialog(
+            latest = latest,
+            status = updateStatus,
+            onDownload = {
+                scope.launch {
+                    updateStatus = UpdateStatus.DOWNLOADING
+                    val file = File(context.filesDir, "updates/judo-cards.apk")
+                    val ok = withContext(Dispatchers.IO) {
+                        UpdateChecker.download(latest.assetUrl, file)
+                    }
+                    if (!ok) {
+                        updateStatus = UpdateStatus.FAILED
+                        return@launch
+                    }
+                    // Android makes the user confirm an unknown-app install;
+                    // there is no silent path, by design.
+                    if (!context.packageManager.canRequestPackageInstalls()) {
+                        updateStatus = UpdateStatus.NEEDS_PERM
+                        context.startActivity(
+                            Intent(
+                                Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                                Uri.parse("package:${context.packageName}"),
+                            ),
+                        )
+                        return@launch
+                    }
+                    val uri = FileProvider.getUriForFile(
+                        context,
+                        "${context.packageName}.fileprovider",
+                        file,
+                    )
+                    context.startActivity(
+                        Intent(Intent.ACTION_VIEW, uri).apply {
+                            type = "application/vnd.android.package-archive"
+                            addFlags(
+                                Intent.FLAG_GRANT_READ_URI_PERMISSION or
+                                    Intent.FLAG_ACTIVITY_NEW_TASK,
+                            )
+                        },
+                    )
+                    updateStatus = UpdateStatus.IDLE
+                }
+            },
+            onDismiss = { update = null },
+        )
+    }
+}
+
+/** Where the update download/install flow currently is. */
+private enum class UpdateStatus { IDLE, DOWNLOADING, NEEDS_PERM, FAILED }
+
+/** Offer a newer alpha: download the release APK and hand it to the installer. */
+@Composable
+private fun UpdateDialog(
+    latest: UpdateChecker.Latest,
+    status: UpdateStatus,
+    onDownload: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        shape = MaterialTheme.shapes.extraLargeIncreased,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        confirmButton = {
+            TextButton(onClick = onDownload, enabled = status != UpdateStatus.DOWNLOADING) {
+                Text(stringResource(R.string.update_download), fontWeight = FontWeight.Bold)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.update_notnow))
+            }
+        },
+        title = {
+            Text(
+                text = stringResource(R.string.update_title),
+                fontWeight = FontWeight.Black,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    text = stringResource(
+                        R.string.update_body,
+                        latest.tag,
+                        BuildConfig.VERSION_NAME,
+                    ),
+                    fontSize = 14.sp,
+                )
+                when (status) {
+                    UpdateStatus.DOWNLOADING ->
+                        Text(stringResource(R.string.update_downloading), fontSize = 13.sp)
+                    UpdateStatus.NEEDS_PERM ->
+                        Text(stringResource(R.string.update_needs_perm), fontSize = 13.sp)
+                    UpdateStatus.FAILED ->
+                        Text(stringResource(R.string.update_failed), fontSize = 13.sp)
+                    UpdateStatus.IDLE -> Unit
+                }
+            }
+        },
+    )
 }
 
 /** The string resource naming the currently active app language. */

@@ -49,10 +49,9 @@ exam guidelines), guarded by unit tests in `app/src/test/`.
 
 Next steps:
 
-1. Pictures + video links per technique (the completeness rule in
-   `docs/categories.md` gates publishing a category until they're all in).
-2. Dutch terms (JBN) on the cards where they exist.
-3. SRS-style reordering of the flashcard deck (currently plain order).
+1. Beta: release signing and repo visibility — see `docs/beta.md`.
+2. SRS-style reordering of the flashcard deck (currently plain order).
+3. More did-you-know topics as the section grows.
 
 ## Build & run
 
@@ -68,7 +67,12 @@ debugging on. Stack: AGP 9.5 / Kotlin 2.4 / Compose BOM 2026.09 / minSdk 26.
 **GrapheneOS notes:** the hardened Vanadium WebView cannot render YouTube's
 player at all (black embed, degraded watch page, dead touches), so there is
 no in-app player; the `youtube` chip opens the video in the browser instead.
-The app needs no INTERNET permission — every link opens via an intent.
+The app's only network traffic is the alpha update check against the GitHub
+releases; every content link opens via an intent.
+
+The UI is English + Dutch (per-app language switch on the home screen), and
+alpha builds check GitHub releases for a newer version and offer to download
+and install it.
 
 ## Research notes
 
