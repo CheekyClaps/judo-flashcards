@@ -28,10 +28,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.judocards.app.R
 import dev.judocards.app.data.Belt
 import dev.judocards.app.data.Category
 import dev.judocards.app.data.Store
@@ -50,7 +52,9 @@ import dev.judocards.app.ui.theme.Judo
 /** Belts that actually have techniques in the deck (white/black are empty). */
 private val deckBelts = listOf(Belt.NONE, Belt.YELLOW, Belt.ORANGE, Belt.GREEN, Belt.BLUE, Belt.BROWN)
 
-private fun beltLabel(belt: Belt) = if (belt == Belt.NONE) "all belts" else belt.label
+@Composable
+private fun beltLabel(belt: Belt): String =
+    if (belt == Belt.NONE) stringResource(R.string.cards_all_belts) else stringResource(belt.labelRes)
 
 @Composable
 fun CardsScreen(store: Store, modifier: Modifier = Modifier) {
@@ -89,14 +93,14 @@ fun CardsScreen(store: Store, modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(
-            text = "Flashcards",
+            text = stringResource(R.string.cards_title),
             fontSize = 26.sp,
             fontWeight = FontWeight.Black,
             color = MaterialTheme.colorScheme.primary,
         )
 
         // Belt filter
-        SectionLabel("BELT")
+        SectionLabel(stringResource(R.string.label_belt))
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(deckBelts) { b ->
                 FilterChip(
@@ -108,7 +112,7 @@ fun CardsScreen(store: Store, modifier: Modifier = Modifier) {
         }
 
         // Category filter
-        SectionLabel("CATEGORY")
+        SectionLabel(stringResource(R.string.label_category))
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(Category.entries) { c ->
                 FilterChip(
@@ -122,7 +126,7 @@ fun CardsScreen(store: Store, modifier: Modifier = Modifier) {
         // Deck options
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(
-                label = "skip known",
+                label = stringResource(R.string.cards_skip_known),
                 selected = skipKnown,
                 onClick = { skipKnown = !skipKnown; index = 0; flipped = false },
             )
@@ -131,7 +135,7 @@ fun CardsScreen(store: Store, modifier: Modifier = Modifier) {
         if (card == null) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text(
-                    text = "No cards match this filter.",
+                    text = stringResource(R.string.cards_no_match),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -151,7 +155,11 @@ fun CardsScreen(store: Store, modifier: Modifier = Modifier) {
                 color = MaterialTheme.colorScheme.onSurface,
             )
             Text(
-                text = if (skipKnown) "known cards are skipped" else "$deckKnown known in this deck",
+                text = if (skipKnown) {
+                    stringResource(R.string.cards_skipped)
+                } else {
+                    stringResource(R.string.cards_known_in, deckKnown)
+                },
                 fontSize = 12.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -171,7 +179,7 @@ fun CardsScreen(store: Store, modifier: Modifier = Modifier) {
         // Actions
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             GhostButton(
-                label = "still learning",
+                label = stringResource(R.string.cards_still),
                 onClick = {
                     store.setKnown(card.id, false)
                     index = (safeIndex + 1) % activeDeck.size
@@ -180,7 +188,7 @@ fun CardsScreen(store: Store, modifier: Modifier = Modifier) {
                 modifier = Modifier.weight(1f),
             )
             PrimaryButton(
-                label = "got it",
+                label = stringResource(R.string.cards_got),
                 onClick = {
                     store.setKnown(card.id, true)
                     // With skip-known on the card leaves the deck; the next
@@ -242,7 +250,7 @@ fun FlashCard(
                     }
                     Spacer(Modifier.height(16.dp))
                     Text(
-                        text = "tap to reveal",
+                        text = stringResource(R.string.cards_tap_reveal),
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -283,7 +291,7 @@ fun FlashCard(
                 }
                 if (isKnown) {
                     Spacer(Modifier.height(12.dp))
-                    Tag("known", color = MaterialTheme.colorScheme.primary)
+                    Tag(stringResource(R.string.cards_known), color = MaterialTheme.colorScheme.primary)
                 }
             }
         }

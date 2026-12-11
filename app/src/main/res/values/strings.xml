@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Judo Cards</string>
+
+    <!-- nav -->
+    <string name="nav_home">HOME</string>
+    <string name="nav_cards">CARDS</string>
+    <string name="nav_reference">REFERENCE</string>
+    <string name="nav_test">TEST</string>
+
+    <!-- belts -->
+    <string name="belt_white">white</string>
+    <string name="belt_black">black</string>
+    <string name="belt_none">no grade</string>
+    <string name="belt_all">all</string>
+    <string name="belt_yellow">yellow</string>
+    <string name="belt_orange">orange</string>
+    <string name="belt_green">green</string>
+    <string name="belt_blue">blue</string>
+    <string name="belt_brown">brown</string>
+
+    <!-- home -->
+    <string name="greeting_dawn">Good morning</string>
+    <string name="greeting_day">Good afternoon</string>
+    <string name="greeting_dusk">Good evening</string>
+    <string name="greeting_night">You\'re still up</string>
+    <string name="home_tagline">Learn the Japanese names of the Kodokan waza.</string>
+    <string name="home_progress">YOUR PROGRESS</string>
+    <string name="home_known_of">/ %1$d known</string>
+    <string name="home_start">START</string>
+    <string name="home_study">Study flashcards</string>
+    <string name="home_browse">Browse the reference</string>
+    <string name="home_take_test">Take a test</string>
+    <string name="home_deck_line">112 cards: 68 nage-waza, 32 katame-waza, 5 ukemi, 7 kata. Belt mapping follows the JBN kyu exam guidelines.</string>
+    <string name="home_theme">theme: %1$s</string>
+    <string name="home_language">language: %1$s</string>
+    <string name="home_credits">credits &amp; about</string>
+
+    <!-- theme + language dialogs -->
+    <string name="theme_title">Theme</string>
+    <string name="theme_dark">dark</string>
+    <string name="theme_light">light</string>
+    <string name="theme_system">system</string>
+    <string name="lang_title">Language</string>
+    <string name="lang_en">English</string>
+    <string name="lang_nl">Nederlands</string>
+    <string name="lang_system">System default</string>
+
+    <!-- credits -->
+    <string name="credits_title">Credits &amp; about</string>
+    <string name="credits_passion">Judo Cards is a passion project: a way to help me and everyone on the same mat with our judo journey — learning the Japanese names of the techniques, one card at a time.</string>
+    <string name="credits_kodokan">Thank you to the Kodokan for the mastery and the examples. The Kodokan is the best in the world, and the time and effort they take to show it to the world is extraordinary — their demonstrations are the clearly best examples of the techniques on the internet.</string>
+    <string name="credits_artists">Thank you to the artists: Michael Hultström (CC BY-SA 3.0) for the illustrations, and the Wikipedia contributors (CC BY / CC BY-SA / CC0 / public domain) for the example photos. Every picture\'s author and licence is shown on its card.</string>
+    <string name="credits_thanks">Special thanks to judo club Norg and to Bas, our sensei.</string>
+    <string name="credits_videos">Videos: the KODOKAN × IJF Academy “100 Techniques” playlist. Belt mapping follows the Judo Bond Nederland (JBN) kyu exam guidelines.</string>
+
+    <!-- did you know -->
+    <string name="dyk_label">DID YOU KNOW</string>
+    <string name="dyk_intro">Short, purposeful judo knowledge — pick a topic and dig in.</string>
+    <string name="dyk_topic_top15">top 15 high-percentage throws</string>
+    <string name="dyk_blurb_top15">The throws that score most often — a ranked list of what to drill first, with one line on why each one works.</string>
+    <string name="dyk_topic_legends">legends — watch</string>
+    <string name="dyk_blurb_legends">Short, excellent examples by the greats: Koga, Tani, Riner and more. Watch how the masters do it, then drill it.</string>
+    <string name="dyk_open">open</string>
+    <string name="dyk_top15_title">Top 15 high-percentage throws</string>
+    <string name="dyk_legends_title">Legends — watch</string>
+    <string name="dyk_legends_intro">Short, excellent examples — tap to open on YouTube.</string>
+
+    <!-- goals -->
+    <string name="goals_label">GOALS</string>
+    <string name="goals_empty">No goals yet — the checklist your sensei sets lives here.</string>
+    <string name="goals_new">new goal</string>
+    <string name="goals_new_title">New goal</string>
+    <string name="goals_name_label">name (e.g. what my sensei wants)</string>
+    <string name="goals_belt_label">Belt (cumulative list, JBN mapping):</string>
+    <string name="goals_create">CREATE</string>
+    <string name="goals_default_name">%1$s belt goals</string>
+    <string name="goals_done_count">%1$d / %2$d done — tap a line to tick it.</string>
+    <string name="goals_add">add techniques</string>
+    <string name="goals_add_title">Add techniques</string>
+    <string name="goals_add_count">ADD %1$d</string>
+    <string name="goals_delete">DELETE</string>
+
+    <!-- cards -->
+    <string name="cards_title">Flashcards</string>
+    <string name="label_belt">BELT</string>
+    <string name="label_category">CATEGORY</string>
+    <string name="cards_all_belts">all belts</string>
+    <string name="cards_skip_known">skip known</string>
+    <string name="cards_no_match">No cards match this filter.</string>
+    <string name="cards_skipped">known cards are skipped</string>
+    <string name="cards_known_in">%1$d known in this deck</string>
+    <string name="cards_still">still learning</string>
+    <string name="cards_got">got it</string>
+    <string name="cards_tap_reveal">tap to reveal</string>
+    <string name="cards_known">known</string>
+
+    <!-- reference -->
+    <string name="ref_title">Reference</string>
+    <string name="ref_all_cards">All %1$d cards — thin them out with the filters.</string>
+    <string name="ref_old_school">old school</string>
+    <string name="ref_techniques">%1$d techniques</string>
+    <string name="ref_mark_known">mark as known</string>
+    <string name="ref_mark_learning">mark as learning</string>
+    <string name="ref_wikipedia">wikipedia</string>
+    <string name="ref_youtube">youtube</string>
+
+    <!-- test -->
+    <string name="test_title">Test</string>
+    <string name="test_length">LENGTH</string>
+    <string name="test_n_questions">%1$d questions</string>
+    <string name="test_belt_scope">BELT SCOPE</string>
+    <string name="test_deck">Deck: %1$d techniques.</string>
+    <string name="test_repeat"> Questions repeat to reach %1$d.</string>
+    <string name="test_start">start test</string>
+    <string name="test_question">Question %1$d / %2$d   ·   %3$d correct</string>
+    <string name="test_what_called">What is this called?</string>
+    <string name="test_which_name">Which Japanese name is it?</string>
+    <string name="test_next">next question</string>
+    <string name="test_results">see results</string>
+    <string name="test_back_setup">back to setup</string>
+    <string name="test_something_wrong">Something went wrong — back to the setup.</string>
+    <string name="test_all_belts">ALL BELTS</string>
+    <string name="test_belt_test">%1$s BELT TEST</string>
+    <string name="test_grade"> %1$d%% — %2$s</string>
+    <string name="test_grade_excellent">excellent — dan level</string>
+    <string name="test_grade_good">good — passed</string>
+    <string name="test_grade_close">close — keep drilling</string>
+    <string name="test_grade_work">needs work — back to the cards</string>
+    <string name="test_review">REVIEW THESE</string>
+    <string name="test_new">new test</string>
+    <string name="test_back_cards">back to cards</string>
+
+    <!-- shared -->
+    <string name="common_close">CLOSE</string>
+    <string name="common_cancel">CANCEL</string>
+</resources>

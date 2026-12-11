@@ -27,9 +27,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.judocards.app.R
 import dev.judocards.app.data.Belt
 import dev.judocards.app.data.Goal
 import dev.judocards.app.data.Store
@@ -54,10 +56,10 @@ fun GoalsSection(store: Store, modifier: Modifier = Modifier) {
     var openId by remember { mutableStateOf<String?>(null) }
 
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        SectionLabel("GOALS")
+        SectionLabel(stringResource(R.string.goals_label))
         if (state.goals.isEmpty()) {
             Text(
-                text = "No goals yet — the checklist your sensei sets lives here.",
+                text = stringResource(R.string.goals_empty),
                 fontSize = 12.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -94,7 +96,7 @@ fun GoalsSection(store: Store, modifier: Modifier = Modifier) {
                 )
             }
         }
-        GhostButton(label = "new goal", onClick = { newGoal = true })
+        GhostButton(label = stringResource(R.string.goals_new), onClick = { newGoal = true })
     }
 
     if (newGoal) {
@@ -111,6 +113,8 @@ fun GoalsSection(store: Store, modifier: Modifier = Modifier) {
 private fun NewGoalDialog(store: Store, onDismiss: () -> Unit) {
     var name by remember { mutableStateOf("") }
     var belt by remember { mutableStateOf(Belt.YELLOW) }
+    // Resolved in composable context so the onClick lambda can use it.
+    val defaultName = stringResource(R.string.goals_default_name, stringResource(belt.labelRes))
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -123,20 +127,20 @@ private fun NewGoalDialog(store: Store, onDismiss: () -> Unit) {
                     store.addGoal(
                         Goal(
                             id = UUID.randomUUID().toString(),
-                            name = name.ifBlank { "${belt.label} belt goals" },
+                            name = name.ifBlank { defaultName },
                             ids = ids,
                         ),
                     )
                     onDismiss()
                 },
             ) {
-                Text("CREATE", fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.goals_create), fontWeight = FontWeight.Bold)
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("CANCEL") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) } },
         title = {
             Text(
-                text = "New goal",
+                text = stringResource(R.string.goals_new_title),
                 fontWeight = FontWeight.Black,
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -146,11 +150,11 @@ private fun NewGoalDialog(store: Store, onDismiss: () -> Unit) {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("name (e.g. what my sensei wants)") },
+                    label = { Text(stringResource(R.string.goals_name_label)) },
                     modifier = Modifier.fillMaxWidth(),
                 )
                 Text(
-                    text = "Belt (cumulative list, JBN mapping):",
+                    text = stringResource(R.string.goals_belt_label),
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -160,7 +164,7 @@ private fun NewGoalDialog(store: Store, onDismiss: () -> Unit) {
                 ) {
                     goalBelts.forEach { b ->
                         FilterChip(
-                            label = b.label,
+                            label = stringResource(b.labelRes),
                             selected = belt == b,
                             onClick = { belt = b },
                         )
@@ -180,7 +184,7 @@ private fun GoalDialog(store: Store, goal: Goal, onDismiss: () -> Unit) {
         onDismissRequest = onDismiss,
         shape = MaterialTheme.shapes.extraLargeIncreased,
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-        confirmButton = { TextButton(onClick = onDismiss) { Text("CLOSE") } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_close)) } },
         dismissButton = {
             TextButton(
                 onClick = {
@@ -188,7 +192,7 @@ private fun GoalDialog(store: Store, goal: Goal, onDismiss: () -> Unit) {
                     onDismiss()
                 },
             ) {
-                Text("DELETE")
+                Text(stringResource(R.string.goals_delete))
             }
         },
         title = {
@@ -201,7 +205,7 @@ private fun GoalDialog(store: Store, goal: Goal, onDismiss: () -> Unit) {
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
-                    text = "${goal.done.size} / ${goal.ids.size} done — tap a line to tick it.",
+                    text = stringResource(R.string.goals_done_count, goal.done.size, goal.ids.size),
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -217,7 +221,7 @@ private fun GoalDialog(store: Store, goal: Goal, onDismiss: () -> Unit) {
                         )
                     }
                 }
-                GhostButton(label = "add techniques", onClick = { adding = true })
+                GhostButton(label = stringResource(R.string.goals_add), onClick = { adding = true })
             }
         },
     )
@@ -266,13 +270,13 @@ private fun AddTechniquesDialog(store: Store, goal: Goal, onDismiss: () -> Unit)
                     onDismiss()
                 },
             ) {
-                Text("ADD ${selected.size}", fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.goals_add_count, selected.size), fontWeight = FontWeight.Bold)
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("CANCEL") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) } },
         title = {
             Text(
-                text = "Add techniques",
+                text = stringResource(R.string.goals_add_title),
                 fontWeight = FontWeight.Black,
                 color = MaterialTheme.colorScheme.primary,
             )

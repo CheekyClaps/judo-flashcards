@@ -10,6 +10,11 @@ import dev.judocards.app.ui.AppRoot
 import dev.judocards.app.ui.theme.JudoTheme
 
 class MainActivity : ComponentActivity() {
+
+    override fun attachBaseContext(base: android.content.Context) {
+        super.attachBaseContext(LocaleHelper.wrap(base, LocaleHelper.savedTag(base)))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()

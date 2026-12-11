@@ -22,9 +22,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.judocards.app.R
 import dev.judocards.app.data.Trivia
 import dev.judocards.app.ui.components.CardShell
 import dev.judocards.app.ui.components.PrimaryButton
@@ -32,17 +34,9 @@ import dev.judocards.app.ui.components.SectionLabel
 import dev.judocards.app.ui.components.openUrl
 
 /** The topics of the infotainment section; each opens its own popup. */
-private enum class Topic(val title: String, val blurb: String) {
-    TOP15(
-        "top 15 high-percentage throws",
-        "The throws that score most often — a ranked list of what to drill first, " +
-            "with one line on why each one works.",
-    ),
-    LEGENDS(
-        "legends — watch",
-        "Short, excellent examples by the greats: Koga, Tani, Riner and more. " +
-            "Watch how the masters do it, then drill it.",
-    ),
+private enum class Topic(val titleRes: Int, val blurbRes: Int) {
+    TOP15(R.string.dyk_topic_top15, R.string.dyk_blurb_top15),
+    LEGENDS(R.string.dyk_topic_legends, R.string.dyk_blurb_legends),
 }
 
 /**
@@ -55,23 +49,27 @@ fun DidYouKnowSection(modifier: Modifier = Modifier) {
     var open by remember { mutableStateOf<Topic?>(null) }
 
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        SectionLabel("DID YOU KNOW")
+        SectionLabel(stringResource(R.string.dyk_label))
         Text(
-            text = "Short, purposeful judo knowledge — pick a topic and dig in.",
+            text = stringResource(R.string.dyk_intro),
             fontSize = 12.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Topic.entries.forEach { topic ->
             CardShell(shape = MaterialTheme.shapes.largeIncreased) {
-                Text(topic.title.replaceFirstChar { it.uppercase() }, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Text(
+                    stringResource(topic.titleRes).replaceFirstChar { it.uppercase() },
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                )
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    topic.blurb,
+                    stringResource(topic.blurbRes),
                     fontSize = 13.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Spacer(Modifier.height(8.dp))
-                PrimaryButton(label = "open", onClick = { open = topic })
+                PrimaryButton(label = stringResource(R.string.dyk_open), onClick = { open = topic })
             }
         }
     }
@@ -91,12 +89,12 @@ private fun TopThrowsDialog(onDismiss: () -> Unit) {
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("CLOSE", fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.common_close), fontWeight = FontWeight.Bold)
             }
         },
         title = {
             Text(
-                text = "Top 15 high-percentage throws",
+                text = stringResource(R.string.dyk_top15_title),
                 fontWeight = FontWeight.Black,
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -139,12 +137,12 @@ private fun LegendsDialog(onDismiss: () -> Unit) {
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("CLOSE", fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.common_close), fontWeight = FontWeight.Bold)
             }
         },
         title = {
             Text(
-                text = "Legends — watch",
+                text = stringResource(R.string.dyk_legends_title),
                 fontWeight = FontWeight.Black,
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -155,7 +153,7 @@ private fun LegendsDialog(onDismiss: () -> Unit) {
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(
-                    text = "Short, excellent examples — tap to open on YouTube.",
+                    text = stringResource(R.string.dyk_legends_intro),
                     fontSize = 13.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

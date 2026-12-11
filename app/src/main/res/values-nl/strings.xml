@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- nav -->
+    <string name="nav_home">HOME</string>
+    <string name="nav_cards">LEERCARDS</string>
+    <string name="nav_reference">OVERZICHT</string>
+    <string name="nav_test">TEST</string>
+
+    <!-- belts -->
+    <string name="belt_white">wit</string>
+    <string name="belt_black">zwart</string>
+    <string name="belt_none">geen gradatie</string>
+    <string name="belt_all">alles</string>
+    <string name="belt_yellow">geel</string>
+    <string name="belt_orange">oranje</string>
+    <string name="belt_green">groen</string>
+    <string name="belt_blue">blauw</string>
+    <string name="belt_brown">bruin</string>
+
+    <!-- home -->
+    <string name="greeting_dawn">Goedemorgen</string>
+    <string name="greeting_day">Goedemiddag</string>
+    <string name="greeting_dusk">Goedenavond</string>
+    <string name="greeting_night">Je bent nog op</string>
+    <string name="home_tagline">Leer de Japanse namen van de Kodokan-waza.</string>
+    <string name="home_progress">JOUW VOORTGANG</string>
+    <string name="home_known_of">/ %1$d bekend</string>
+    <string name="home_start">START</string>
+    <string name="home_study">Oefen met flashcards</string>
+    <string name="home_browse">Blader door het overzicht</string>
+    <string name="home_take_test">Maak een test</string>
+    <string name="home_deck_line">112 kaarten: 68 nage-waza, 32 katame-waza, 5 ukemi, 7 kata. De gordel-indeling volgt de JBN-richtlijnen voor kyutoetsen.</string>
+    <string name="home_theme">thema: %1$s</string>
+    <string name="home_language">taal: %1$s</string>
+    <string name="home_credits">credits &amp; over</string>
+
+    <!-- theme + language dialogs -->
+    <string name="theme_title">Thema</string>
+    <string name="theme_dark">donker</string>
+    <string name="theme_light">licht</string>
+    <string name="theme_system">systeem</string>
+    <string name="lang_title">Taal</string>
+    <string name="lang_en">English</string>
+    <string name="lang_nl">Nederlands</string>
+    <string name="lang_system">Systeemstandaard</string>
+
+    <!-- credits -->
+    <string name="credits_title">Credits &amp; over</string>
+    <string name="credits_passion">Judo Cards is een passieproject: een manier om mij en iedereen op dezelfde mat te helpen met onze judoreis — de Japanse namen van de technieken leren, één kaart per keer.</string>
+    <string name="credits_kodokan">Dank aan de Kodokan voor het vakmanschap en de voorbeelden. De Kodokan is de beste ter wereld, en de tijd en moeite die ze nemen om dat aan de wereld te tonen zijn buitengewoon — hun demonstraties zijn de duidelijk beste voorbeelden van de technieken op internet.</string>
+    <string name="credits_artists">Dank aan de artiesten: Michael Hultström (CC BY-SA 3.0) voor de illustraties, en de Wikipedia-bijdragers (CC BY / CC BY-SA / CC0 / publiek domein) voor de voorbeelfoto\'s. De maker en licentie van elke afbeelding staan op de kaart.</string>
+    <string name="credits_thanks">Bijzondere dank aan judoclub Norg en aan Bas, onze sensei.</string>
+    <string name="credits_videos">Video\'s: de KODOKAN × IJF Academy-playlist “100 Techniques”. De gordel-indeling volgt de JBN-richtlijnen voor kyutoetsen.</string>
+
+    <!-- did you know -->
+    <string name="dyk_label">WIST JE DAT?</string>
+    <string name="dyk_intro">Korte, doelgerichte judokennis — kies een onderwerp en duik erin.</string>
+    <string name="dyk_topic_top15">top 15 hoogpercentage-worpen</string>
+    <string name="dyk_blurb_top15">De worpen die het vaakst scoren — een gerangschikte lijst van wat je eerst moet trainen, met één regel per worp over waarom het werkt.</string>
+    <string name="dyk_topic_legends">legends — kijken</string>
+    <string name="dyk_blurb_legends">Korte, uitstekende voorbeelden van de grootmeesters: Koga, Tani, Riner en meer. Kijk hoe de masters het doen, en train het dan.</string>
+    <string name="dyk_open">openen</string>
+    <string name="dyk_top15_title">Top 15 hoogpercentage-worpen</string>
+    <string name="dyk_legends_title">Legends — kijken</string>
+    <string name="dyk_legends_intro">Korte, uitstekende voorbeelden — tik om te openen op YouTube.</string>
+
+    <!-- goals -->
+    <string name="goals_label">DOELEN</string>
+    <string name="goals_empty">Nog geen doelen — de checklist die je sensei stelt, leeft hier.</string>
+    <string name="goals_new">nieuw doel</string>
+    <string name="goals_new_title">Nieuw doel</string>
+    <string name="goals_name_label">naam (bijv. wat mijn sensei wil)</string>
+    <string name="goals_belt_label">Gordel (cumulatieve lijst, JBN-indeling):</string>
+    <string name="goals_create">MAAK</string>
+    <string name="goals_default_name">%1$s-gordel doelen</string>
+    <string name="goals_done_count">%1$d / %2$d klaar — tik op een regel om af te vinken.</string>
+    <string name="goals_add">technieken toevoegen</string>
+    <string name="goals_add_title">Technieken toevoegen</string>
+    <string name="goals_add_count">TOEVOEGEN %1$d</string>
+    <string name="goals_delete">VERWIJDEREN</string>
+
+    <!-- cards -->
+    <string name="cards_title">Flashcards</string>
+    <string name="label_belt">GORDEL</string>
+    <string name="label_category">CATEGORIE</string>
+    <string name="cards_all_belts">alle gordels</string>
+    <string name="cards_skip_known">bekende overslaan</string>
+    <string name="cards_no_match">Geen kaarten bij dit filter.</string>
+    <string name="cards_skipped">bekende kaarten worden overgeslagen</string>
+    <string name="cards_known_in">%1$d bekend in dit deck</string>
+    <string name="cards_still">nog oefenen</string>
+    <string name="cards_got">gekend</string>
+    <string name="cards_tap_reveal">tik om te onthullen</string>
+    <string name="cards_known">bekend</string>
+
+    <!-- reference -->
+    <string name="ref_title">Overzicht</string>
+    <string name="ref_all_cards">Alle %1$d kaarten — dun ze uit met de filters.</string>
+    <string name="ref_old_school">old school</string>
+    <string name="ref_techniques">%1$d technieken</string>
+    <string name="ref_mark_known">markeer als bekend</string>
+    <string name="ref_mark_learning">markeer als leren</string>
+    <string name="ref_wikipedia">wikipedia</string>
+    <string name="ref_youtube">youtube</string>
+
+    <!-- test -->
+    <string name="test_title">Test</string>
+    <string name="test_length">LENGTE</string>
+    <string name="test_n_questions">%1$d vragen</string>
+    <string name="test_belt_scope">GORDEL-BEREIK</string>
+    <string name="test_deck">Deck: %1$d technieken.</string>
+    <string name="test_repeat"> Vragen herhalen zich tot %1$d.</string>
+    <string name="test_start">start test</string>
+    <string name="test_question">Vraag %1$d / %2$d   ·   %3$d goed</string>
+    <string name="test_what_called">Hoe heet dit?</string>
+    <string name="test_which_name">Welke Japanse naam is het?</string>
+    <string name="test_next">volgende vraag</string>
+    <string name="test_results">bekijk resultaat</string>
+    <string name="test_back_setup">terug naar setup</string>
+    <string name="test_something_wrong">Er ging iets mis — terug naar de setup.</string>
+    <string name="test_all_belts">ALLE GORDELS</string>
+    <string name="test_belt_test">%1$s-GORDELTEST</string>
+    <string name="test_grade"> %1$d%% — %2$s</string>
+    <string name="test_grade_excellent">uitmuntend — dan-niveau</string>
+    <string name="test_grade_good">goed — geslaagd</string>
+    <string name="test_grade_close">close — blijf drillen</string>
+    <string name="test_grade_work">moet oefenen — terug naar de kaarten</string>
+    <string name="test_review">DEZE HERHALEN</string>
+    <string name="test_new">nieuwe test</string>
+    <string name="test_back_cards">terug naar kaarten</string>
+
+    <!-- shared -->
+    <string name="common_close">SLUITEN</string>
+    <string name="common_cancel">ANNULEREN</string>
+</resources>

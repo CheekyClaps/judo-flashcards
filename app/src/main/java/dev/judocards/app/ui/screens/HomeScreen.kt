@@ -1,5 +1,6 @@
 package dev.judocards.app.ui.screens
 
+import android.app.Activity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -22,10 +23,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.judocards.app.LocaleHelper
+import dev.judocards.app.R
 import dev.judocards.app.data.Category
 import dev.judocards.app.data.Store
 import dev.judocards.app.data.Techniques
@@ -57,9 +62,10 @@ fun HomeScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
     val known = state.known
     val total = Techniques.all.size
     val knownCount = known.size
-    val greeting = slotFor(LocalTime.now().hour).greeting
+    val slot = slotFor(LocalTime.now().hour)
     var showCredits by remember { mutableStateOf(false) }
     var showTheme by remember { mutableStateOf(false) }
+    var showLang by remember { mutableStateOf(false) }
 
     Column(
         modifier = modifier
@@ -71,18 +77,18 @@ fun HomeScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
         // Header
         Column {
             Text(
-                text = greeting,
+                text = stringResource(slot.greetingRes),
                 fontSize = 14.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                text = "Judo Cards",
+                text = stringResource(R.string.app_name),
                 fontSize = 30.sp,
                 fontWeight = FontWeight.Black,
                 color = MaterialTheme.colorScheme.primary,
             )
             Text(
-                text = "Learn the Japanese names of the Kodokan waza.",
+                text = stringResource(R.string.home_tagline),
                 fontSize = 13.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -90,7 +96,7 @@ fun HomeScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
 
         // Progress card
         CardShell(shape = MaterialTheme.shapes.largeIncreased) {
-            SectionLabel("YOUR PROGRESS")
+            SectionLabel(stringResource(R.string.home_progress))
             Row(verticalAlignment = Alignment.Bottom) {
                 Text(
                     text = "$knownCount",
@@ -99,7 +105,7 @@ fun HomeScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
                     color = MaterialTheme.colorScheme.primary,
                 )
                 Text(
-                    text = " / $total known",
+                    text = stringResource(R.string.home_known_of, total),
                     fontSize = 15.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(bottom = 8.dp),
@@ -138,10 +144,10 @@ fun HomeScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
         }
 
         // Quick start
-        SectionLabel("START")
-        PrimaryButton(label = "Study flashcards", onClick = { onQuickStart(TAB_CARDS) })
-        GhostButton(label = "Browse the reference", onClick = { onQuickStart(TAB_REFERENCE) })
-        GhostButton(label = "Take a test", onClick = { onQuickStart(TAB_TEST) })
+        SectionLabel(stringResource(R.string.home_start))
+        PrimaryButton(label = stringResource(R.string.home_study), onClick = { onQuickStart(TAB_CARDS) })
+        GhostButton(label = stringResource(R.string.home_browse), onClick = { onQuickStart(TAB_REFERENCE) })
+        GhostButton(label = stringResource(R.string.home_take_test), onClick = { onQuickStart(TAB_TEST) })
 
         Spacer(Modifier.height(8.dp))
         DidYouKnowSection()
@@ -151,13 +157,19 @@ fun HomeScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
 
         Spacer(Modifier.height(8.dp))
         Text(
-            text = "112 cards: 68 nage-waza, 32 katame-waza, 5 ukemi, 7 kata. " +
-                "Belt mapping follows the JBN kyu exam guidelines.",
+            text = stringResource(R.string.home_deck_line),
             fontSize = 12.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        GhostButton(label = "theme: ${state.themeMode.name.lowercase()}", onClick = { showTheme = true })
-        GhostButton(label = "credits & about", onClick = { showCredits = true })
+        GhostButton(
+            label = stringResource(R.string.home_theme, stringResource(state.themeMode.labelRes)),
+            onClick = { showTheme = true },
+        )
+        GhostButton(
+            label = stringResource(R.string.home_language, stringResource(langLabelRes())),
+            onClick = { showLang = true },
+        )
+        GhostButton(label = stringResource(R.string.home_credits), onClick = { showCredits = true })
         Spacer(Modifier.height(16.dp))
     }
 
@@ -171,6 +183,71 @@ fun HomeScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
             onDismiss = { showTheme = false },
         )
     }
+    if (showLang) {
+        LanguageDialog(onDismiss = { showLang = false })
+    }
+}
+
+/** The string resource naming the currently active app language. */
+@Composable
+private fun langLabelRes(): Int = when (LocaleHelper.savedTag(LocalContext.current)) {
+    "nl" -> R.string.lang_nl
+    "en" -> R.string.lang_en
+    else -> R.string.lang_system
+}
+
+/**
+ * English / Nederlands / system default. The pick is written to the locale
+ * file and the activity recreates, so attachBaseContext re-wraps every
+ * resource lookup in the new language.
+ */
+@Composable
+private fun LanguageDialog(onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val currentTag = LocaleHelper.savedTag(context)
+
+    fun pick(tag: String?) {
+        LocaleHelper.save(context, tag)
+        onDismiss()
+        (context as? Activity)?.recreate()
+    }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        shape = MaterialTheme.shapes.extraLargeIncreased,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        confirmButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.common_close), fontWeight = FontWeight.Bold)
+            }
+        },
+        title = {
+            Text(
+                text = stringResource(R.string.lang_title),
+                fontWeight = FontWeight.Black,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        },
+        text = {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(
+                    label = stringResource(R.string.lang_en),
+                    selected = currentTag == "en",
+                    onClick = { pick("en") },
+                )
+                FilterChip(
+                    label = stringResource(R.string.lang_nl),
+                    selected = currentTag == "nl",
+                    onClick = { pick("nl") },
+                )
+                FilterChip(
+                    label = stringResource(R.string.lang_system),
+                    selected = currentTag == null,
+                    onClick = { pick(null) },
+                )
+            }
+        },
+    )
 }
 
 /** Dark / light / system, persisted in the store. */
@@ -186,12 +263,12 @@ private fun ThemeDialog(
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("CLOSE", fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.common_close), fontWeight = FontWeight.Bold)
             }
         },
         title = {
             Text(
-                text = "Theme",
+                text = stringResource(R.string.theme_title),
                 fontWeight = FontWeight.Black,
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -200,7 +277,7 @@ private fun ThemeDialog(
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 ThemeMode.entries.forEach { m ->
                     FilterChip(
-                        label = m.name.lowercase(),
+                        label = stringResource(m.labelRes),
                         selected = current == m,
                         onClick = { onPick(m) },
                     )
@@ -219,12 +296,12 @@ private fun CreditsDialog(onDismiss: () -> Unit) {
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("CLOSE", fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.common_close), fontWeight = FontWeight.Bold)
             }
         },
         title = {
             Text(
-                text = "Credits & about",
+                text = stringResource(R.string.credits_title),
                 fontWeight = FontWeight.Black,
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -235,33 +312,23 @@ private fun CreditsDialog(onDismiss: () -> Unit) {
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Text(
-                    text = "Judo Cards is a passion project: a way to help me and everyone " +
-                        "on the same mat with our judo journey — learning the Japanese names " +
-                        "of the techniques, one card at a time.",
+                    text = stringResource(R.string.credits_passion),
                     fontSize = 14.sp,
                 )
                 Text(
-                    text = "Thank you to the Kodokan for the mastery and the examples. The " +
-                        "Kodokan is the best in the world, and the time and effort they take " +
-                        "to show it to the world is extraordinary — their demonstrations are " +
-                        "the clearly best examples of the techniques on the internet.",
+                    text = stringResource(R.string.credits_kodokan),
                     fontSize = 14.sp,
                 )
                 Text(
-                    text = "Thank you to the artists: Michael Hultström (CC BY-SA 3.0) for " +
-                        "the illustrations, and the Wikipedia contributors (CC BY / CC BY-SA " +
-                        "/ CC0 / public domain) for the example photos. Every picture's " +
-                        "author and licence is shown on its card.",
+                    text = stringResource(R.string.credits_artists),
                     fontSize = 14.sp,
                 )
                 Text(
-                    text = "Special thanks to judo club Norg and to Bas, our sensei.",
+                    text = stringResource(R.string.credits_thanks),
                     fontSize = 14.sp,
                 )
                 Text(
-                    text = "Videos: the KODOKAN × IJF Academy “100 Techniques” playlist. " +
-                        "Belt mapping follows the Judo Bond Nederland (JBN) kyu exam " +
-                        "guidelines.",
+                    text = stringResource(R.string.credits_videos),
                     fontSize = 14.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

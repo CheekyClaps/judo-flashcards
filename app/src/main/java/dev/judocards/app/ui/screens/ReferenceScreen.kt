@@ -30,6 +30,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.judocards.app.R
 import dev.judocards.app.data.Belt
 import dev.judocards.app.data.Category
 import dev.judocards.app.data.Store
@@ -44,6 +45,7 @@ import dev.judocards.app.ui.components.Tag
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import dev.judocards.app.data.Credits
 import dev.judocards.app.data.Links
 import dev.judocards.app.ui.components.TechniqueImage
@@ -77,34 +79,34 @@ fun ReferenceScreen(store: Store, modifier: Modifier = Modifier) {
             .padding(horizontal = 16.dp, vertical = 12.dp),
     ) {
         Text(
-            text = "Reference",
+            text = stringResource(R.string.ref_title),
             fontSize = 26.sp,
             fontWeight = FontWeight.Black,
             color = MaterialTheme.colorScheme.primary,
         )
         Text(
-            text = "All ${Techniques.all.size} cards — thin them out with the filters.",
+            text = stringResource(R.string.ref_all_cards, Techniques.all.size),
             fontSize = 12.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
 
         Spacer(Modifier.height(10.dp))
-        SectionLabel("BELT")
+        SectionLabel(stringResource(R.string.label_belt))
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(refBelts) { b ->
                 FilterChip(
-                    label = if (b == Belt.NONE) "all" else b.label,
+                    label = if (b == Belt.NONE) stringResource(R.string.belt_all) else stringResource(b.labelRes),
                     selected = belt == b,
                     onClick = { belt = b },
                 )
             }
         }
         Spacer(Modifier.height(8.dp))
-        SectionLabel("CATEGORY")
+        SectionLabel(stringResource(R.string.label_category))
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             item {
                 FilterChip(
-                    label = "all",
+                    label = stringResource(R.string.belt_all),
                     selected = category == null && !oldSchool,
                     onClick = { category = null; oldSchool = false },
                 )
@@ -118,7 +120,7 @@ fun ReferenceScreen(store: Store, modifier: Modifier = Modifier) {
             }
             item {
                 FilterChip(
-                    label = "old school",
+                    label = stringResource(R.string.ref_old_school),
                     selected = oldSchool,
                     onClick = { oldSchool = !oldSchool; if (oldSchool) category = null },
                 )
@@ -127,7 +129,7 @@ fun ReferenceScreen(store: Store, modifier: Modifier = Modifier) {
 
         Spacer(Modifier.height(10.dp))
         Text(
-            text = "${results.size} techniques",
+            text = stringResource(R.string.ref_techniques, results.size),
             fontSize = 12.sp,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -191,7 +193,7 @@ private fun TechniqueRow(technique: Technique, isKnown: Boolean, onClick: () -> 
                 )
             }
             if (isKnown) {
-                Tag("known", color = MaterialTheme.colorScheme.primary)
+                Tag(stringResource(R.string.cards_known), color = MaterialTheme.colorScheme.primary)
             }
         }
     }
@@ -216,12 +218,12 @@ private fun TechniqueDetailDialog(
         confirmButton = {
             TextButton(onClick = onToggleKnown) {
                 Text(
-                    if (isKnown) "mark as learning" else "mark as known",
+                    stringResource(if (isKnown) R.string.ref_mark_learning else R.string.ref_mark_known),
                     fontWeight = FontWeight.Bold,
                 )
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("CLOSE") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_close)) } },
         title = {
             Column {
                 Text(technique.kanji, fontSize = 30.sp, fontWeight = FontWeight.Black, color = MaterialTheme.colorScheme.primary)
@@ -266,11 +268,15 @@ private fun TechniqueDetailDialog(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Links.wikiUrl(technique.id)?.let { url ->
-                        FilterChip(label = "wikipedia", selected = false, onClick = { openUrl(context, url) })
+                        FilterChip(
+                            label = stringResource(R.string.ref_wikipedia),
+                            selected = false,
+                            onClick = { openUrl(context, url) },
+                        )
                     }
                     Links.videoUrl(technique.id)?.let { id ->
                         FilterChip(
-                            label = "youtube",
+                            label = stringResource(R.string.ref_youtube),
                             selected = false,
                             onClick = { openUrl(context, "https://www.youtube.com/watch?v=$id") },
                         )

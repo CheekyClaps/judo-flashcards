@@ -7,7 +7,10 @@ only the content and screen flow change.
 ## Palette — dark blue/purple base, golden accent, time of day
 
 The app is opened in the morning and at night, so the palette follows the clock
-instead of the screen. Always dark; never pure black; never a light theme.
+instead of the screen. Dark is the daypart-morphed ladder below; light is a
+fixed paper-blue ladder with a deep-gold primary (see `lightScheme()` in
+`Color.kt`). Light is the default mode; dark and system remain in the theme
+dialog. Never pure black.
 
 Four day slots, re-checked every 5 minutes, colours morph over 1.6 s:
 

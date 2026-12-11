@@ -17,17 +17,18 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import dev.judocards.app.data.Store
 import dev.judocards.app.ui.screens.CardsScreen
 import dev.judocards.app.ui.screens.HomeScreen
 import dev.judocards.app.ui.screens.ReferenceScreen
 import dev.judocards.app.ui.screens.TestScreen
 
-private enum class Tab(val label: String) {
-    HOME("HOME"),
-    CARDS("CARDS"),
-    REFERENCE("REFERENCE"),
-    TEST("TEST"),
+private enum class Tab(val labelRes: Int) {
+    HOME(dev.judocards.app.R.string.nav_home),
+    CARDS(dev.judocards.app.R.string.nav_cards),
+    REFERENCE(dev.judocards.app.R.string.nav_reference),
+    TEST(dev.judocards.app.R.string.nav_test),
 }
 
 @Composable
@@ -39,18 +40,19 @@ fun AppRoot(store: Store) {
         bottomBar = {
             NavigationBar {
                 tabs.forEachIndexed { index, t ->
+                    val label = stringResource(t.labelRes)
                     NavigationBarItem(
                         selected = tab == index,
                         onClick = { tab = index },
                         icon = {
                             when (t) {
-                                Tab.HOME -> Icon(Icons.Rounded.Home, contentDescription = t.label)
-                                Tab.CARDS -> Icon(Icons.Rounded.Check, contentDescription = t.label)
-                                Tab.REFERENCE -> Icon(Icons.AutoMirrored.Rounded.List, contentDescription = t.label)
-                                Tab.TEST -> Icon(Icons.Rounded.Star, contentDescription = t.label)
+                                Tab.HOME -> Icon(Icons.Rounded.Home, contentDescription = label)
+                                Tab.CARDS -> Icon(Icons.Rounded.Check, contentDescription = label)
+                                Tab.REFERENCE -> Icon(Icons.AutoMirrored.Rounded.List, contentDescription = label)
+                                Tab.TEST -> Icon(Icons.Rounded.Star, contentDescription = label)
                             }
                         },
-                        label = { Text(t.label) },
+                        label = { Text(label) },
                     )
                 }
             }

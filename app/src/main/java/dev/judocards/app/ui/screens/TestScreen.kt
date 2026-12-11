@@ -26,11 +26,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.annotation.StringRes
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.judocards.app.R
 import dev.judocards.app.data.Belt
 import dev.judocards.app.data.Store
 import dev.judocards.app.data.Technique
@@ -77,11 +80,12 @@ private fun buildQuestions(deck: List<Technique>, length: Int): List<Question> {
     return questions.shuffled()
 }
 
-private fun gradeFor(pct: Int): String = when {
-    pct >= 90 -> "excellent — dan level"
-    pct >= 75 -> "good — passed"
-    pct >= 60 -> "close — keep drilling"
-    else -> "needs work — back to the cards"
+@StringRes
+private fun gradeFor(pct: Int): Int = when {
+    pct >= 90 -> R.string.test_grade_excellent
+    pct >= 75 -> R.string.test_grade_good
+    pct >= 60 -> R.string.test_grade_close
+    else -> R.string.test_grade_work
 }
 
 @Composable
@@ -136,7 +140,7 @@ fun TestScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(
-            text = "Test",
+            text = stringResource(R.string.test_title),
             fontSize = 26.sp,
             fontWeight = FontWeight.Black,
             color = MaterialTheme.colorScheme.primary,
@@ -144,17 +148,21 @@ fun TestScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
 
         when (phase) {
             Phase.SETUP -> {
-                SectionLabel("LENGTH")
+                SectionLabel(stringResource(R.string.test_length))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     lengths.forEach { n ->
-                        FilterChip(label = "$n questions", selected = length == n, onClick = { length = n })
+                        FilterChip(
+                            label = stringResource(R.string.test_n_questions, n),
+                            selected = length == n,
+                            onClick = { length = n },
+                        )
                     }
                 }
-                SectionLabel("BELT SCOPE")
+                SectionLabel(stringResource(R.string.test_belt_scope))
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(testBelts) { b ->
                         FilterChip(
-                            label = if (b == Belt.NONE) "all" else b.label,
+                            label = if (b == Belt.NONE) stringResource(R.string.belt_all) else stringResource(b.labelRes),
                             selected = belt == b,
                             onClick = { belt = b },
                         )
@@ -162,20 +170,23 @@ fun TestScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
                 }
                 val deckSize = deckFor(belt).size
                 Text(
-                    text = "Deck: $deckSize techniques." +
-                        if (length > deckSize) " Questions repeat to reach $length." else "",
+                    text = stringResource(R.string.test_deck, deckSize) +
+                        if (length > deckSize) stringResource(R.string.test_repeat, length) else "",
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                PrimaryButton(label = "start test", onClick = { startTest() })
+                PrimaryButton(label = stringResource(R.string.test_start), onClick = { startTest() })
             }
 
             Phase.TESTING -> {
                 val q = questions.getOrNull(index)
                 if (q == null) {
                     // Safety net: index should never outrun the question list.
-                    Text("Something went wrong — back to the setup.", color = MaterialTheme.colorScheme.error)
-                    PrimaryButton(label = "back to setup", onClick = { phase = Phase.SETUP })
+                    Text(
+                        stringResource(R.string.test_something_wrong),
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                    PrimaryButton(label = stringResource(R.string.test_back_setup), onClick = { phase = Phase.SETUP })
                 } else {
                     LinearProgressIndicator(
                         progress = { (index + if (answered != null) 1 else 0).toFloat() / questions.size },
@@ -184,7 +195,7 @@ fun TestScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
                         color = MaterialTheme.colorScheme.primary,
                     )
                     Text(
-                        text = "Question ${index + 1} / ${questions.size}   ·   $correct correct",
+                        text = stringResource(R.string.test_question, index + 1, questions.size, correct),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -205,7 +216,7 @@ fun TestScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
                             )
                             Spacer(Modifier.height(6.dp))
                             Text(
-                                text = "What is this called?",
+                                text = stringResource(R.string.test_what_called),
                                 fontSize = 13.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -217,7 +228,7 @@ fun TestScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
                             )
                             Spacer(Modifier.height(4.dp))
                             Text(
-                                text = "Which Japanese name is it?",
+                                text = stringResource(R.string.test_which_name),
                                 fontSize = 13.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -260,9 +271,9 @@ fun TestScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
 
                     if (answered != null) {
                         if (index < questions.size - 1) {
-                            PrimaryButton(label = "next question", onClick = { index++; answered = null })
+                            PrimaryButton(label = stringResource(R.string.test_next), onClick = { index++; answered = null })
                         } else {
-                            PrimaryButton(label = "see results", onClick = { finishTest() })
+                            PrimaryButton(label = stringResource(R.string.test_results), onClick = { finishTest() })
                         }
                     }
                 }
@@ -272,18 +283,27 @@ fun TestScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
                 val total = questions.size
                 val pct = if (total > 0) correct * 100 / total else 0
                 CardShell(shape = MaterialTheme.shapes.largeIncreased) {
-                    SectionLabel(if (belt == Belt.NONE) "ALL BELTS" else "${belt.label.uppercase()} BELT TEST")
+                    SectionLabel(
+                        if (belt == Belt.NONE) {
+                            stringResource(R.string.test_all_belts)
+                        } else {
+                            stringResource(R.string.test_belt_test, stringResource(belt.labelRes).uppercase())
+                        },
+                    )
                     Text(
                         text = "$correct / $total",
                         fontSize = 44.sp,
                         fontWeight = FontWeight.Black,
                         color = MaterialTheme.colorScheme.primary,
                     )
-                    Text(text = "$pct% — ${gradeFor(pct)}", fontSize = 15.sp)
+                    Text(
+                        text = stringResource(R.string.test_grade, pct, stringResource(gradeFor(pct))),
+                        fontSize = 15.sp,
+                    )
                 }
 
                 if (wrongIds.isNotEmpty()) {
-                    SectionLabel("REVIEW THESE")
+                    SectionLabel(stringResource(R.string.test_review))
                     wrongIds.distinct().forEach { id ->
                         val t = Techniques.byId(id) ?: return@forEach
                         CardShell(
@@ -296,8 +316,8 @@ fun TestScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
                     }
                 }
 
-                PrimaryButton(label = "new test", onClick = { phase = Phase.SETUP })
-                GhostButton(label = "back to cards", onClick = { onQuickStart(1) })
+                PrimaryButton(label = stringResource(R.string.test_new), onClick = { phase = Phase.SETUP })
+                GhostButton(label = stringResource(R.string.test_back_cards), onClick = { onQuickStart(1) })
             }
         }
     }

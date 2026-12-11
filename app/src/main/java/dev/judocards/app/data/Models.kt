@@ -9,15 +9,15 @@ import kotlinx.serialization.Serializable
  * the kyu exams never ask for: advanced, retired, forbidden, or kata-only waza.
  */
 @Serializable
-enum class Belt(val label: String, val kyu: String, val rank: Int) {
-    NONE("no grade", "", -1),
-    WHITE("white", "6e kyu", 0),
-    YELLOW("yellow", "5e kyu", 1),
-    ORANGE("orange", "4e kyu", 2),
-    GREEN("green", "3e kyu", 3),
-    BLUE("blue", "2e kyu", 4),
-    BROWN("brown", "1e kyu", 5),
-    BLACK("black", "1e dan", 6),
+enum class Belt(val label: String, val labelRes: Int, val kyu: String, val rank: Int) {
+    NONE("no grade", dev.judocards.app.R.string.belt_none, "", -1),
+    WHITE("white", dev.judocards.app.R.string.belt_white, "6e kyu", 0),
+    YELLOW("yellow", dev.judocards.app.R.string.belt_yellow, "5e kyu", 1),
+    ORANGE("orange", dev.judocards.app.R.string.belt_orange, "4e kyu", 2),
+    GREEN("green", dev.judocards.app.R.string.belt_green, "3e kyu", 3),
+    BLUE("blue", dev.judocards.app.R.string.belt_blue, "2e kyu", 4),
+    BROWN("brown", dev.judocards.app.R.string.belt_brown, "1e kyu", 5),
+    BLACK("black", dev.judocards.app.R.string.belt_black, "1e dan", 6),
 }
 
 /** Top-level category, used for the reference-page category filter. Named in Japanese. */
@@ -67,7 +67,11 @@ data class DeckFilter(
     }
 }
 /** Light/dark preference, persisted in the store. */
-enum class ThemeMode { DARK, LIGHT, SYSTEM }
+enum class ThemeMode(val labelRes: Int) {
+    DARK(dev.judocards.app.R.string.theme_dark),
+    LIGHT(dev.judocards.app.R.string.theme_light),
+    SYSTEM(dev.judocards.app.R.string.theme_system),
+}
 
 /** A sensei-set checklist: a named list of techniques to learn, with done marks. */
 @Serializable

@@ -38,10 +38,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.judocards.app.R
 import dev.judocards.app.data.Belt
 import dev.judocards.app.ui.theme.Judo
 
@@ -231,7 +233,11 @@ fun BeltBadge(belt: Belt, modifier: Modifier = Modifier) {
     Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         BeltDot(belt)
         Text(
-            text = if (belt == Belt.NONE) "no grade" else "${belt.label} · ${belt.kyu}",
+            text = if (belt == Belt.NONE) {
+                stringResource(R.string.belt_none)
+            } else {
+                "${stringResource(belt.labelRes)} · ${belt.kyu}"
+            },
             fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurfaceVariant,

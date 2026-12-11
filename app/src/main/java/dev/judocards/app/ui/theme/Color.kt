@@ -1,5 +1,6 @@
 package dev.judocards.app.ui.theme
 
+import androidx.annotation.StringRes
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -20,11 +21,11 @@ val OutlineSoft = Color(0xFF453F52)
 val Warn = Color(0xFFFFB4A8)
 val WarnDeep = Color(0xFF6E2F28)
 
-enum class DaySlot(val label: String, val greeting: String) {
-    DAWN("dawn", "Good morning"),
-    DAY("day", "Good afternoon"),
-    DUSK("dusk", "Good evening"),
-    NIGHT("night", "You're still up"),
+enum class DaySlot(val label: String, @StringRes val greetingRes: Int) {
+    DAWN("dawn", dev.judocards.app.R.string.greeting_dawn),
+    DAY("day", dev.judocards.app.R.string.greeting_day),
+    DUSK("dusk", dev.judocards.app.R.string.greeting_dusk),
+    NIGHT("night", dev.judocards.app.R.string.greeting_night),
 }
 
 fun slotFor(hour: Int): DaySlot = when (hour) {
