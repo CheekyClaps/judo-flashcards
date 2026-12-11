@@ -1,5 +1,8 @@
 package dev.judocards.app.ui.components
 
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.EaseOutBack
 import androidx.compose.animation.core.animateFloatAsState
@@ -252,5 +255,11 @@ fun Tag(text: String, modifier: Modifier = Modifier, color: Color? = null) {
             fontWeight = FontWeight.Bold,
             color = color ?: scheme.onTertiaryContainer,
         )
+    }
+}
+/** Hands a link to the browser / the YouTube app. */
+fun openUrl(context: Context, url: String) {
+    runCatching {
+        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
     }
 }

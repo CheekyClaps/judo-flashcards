@@ -217,14 +217,27 @@ private fun DidYouKnowDialog(onDismiss: () -> Unit) {
                 }
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    text = "A classic to watch — Toshihiko Koga's divine (ippon) seoi-nage. " +
-                        "Tap to open it on YouTube.",
-                    fontSize = 14.sp,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.clickable {
-                        openUrl(context, "https://www.youtube.com/watch?v=vgMxjmtPxRk")
-                    },
+                    text = "Legends — short, excellent examples to watch:",
+                    fontSize = 13.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                Trivia.legends.forEach { l ->
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                openUrl(context, "https://www.youtube.com/watch?v=${l.videoId}")
+                            }
+                            .padding(vertical = 4.dp),
+                    ) {
+                        Text(l.title, fontSize = 14.sp, color = MaterialTheme.colorScheme.primary)
+                        Text(
+                            l.note,
+                            fontSize = 12.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
             }
         },
     )

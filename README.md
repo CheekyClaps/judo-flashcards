@@ -65,12 +65,10 @@ scripts/install.sh  # build + install + launch on the connected phone
 Requires an Android SDK (`~/Android/Sdk`) and, for install, a phone with USB
 debugging on. Stack: AGP 9.5 / Kotlin 2.4 / Compose BOM 2026.09 / minSdk 26.
 
-**GrapheneOS notes:** the in-app video embed can load but never paint (the
-hardened Vanadium WebView); the video dialog then shows an "open in browser"
-escape hatch, and the `you-tube` chip opens the video in the YouTube app.
-GrapheneOS may also not auto-grant INTERNET on install — allow it under
-Settings → Apps → Judo Cards, or run:
-`adb shell pm grant dev.judocards.app android.permission.INTERNET`
+**GrapheneOS notes:** the hardened Vanadium WebView cannot render YouTube's
+player at all (black embed, degraded watch page, dead touches), so there is
+no in-app player; the `youtube` chip opens the video in the browser instead.
+The app needs no INTERNET permission — every link opens via an intent.
 
 ## Research notes
 

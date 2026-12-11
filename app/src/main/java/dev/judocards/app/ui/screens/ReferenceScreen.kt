@@ -47,7 +47,6 @@ import androidx.compose.ui.platform.LocalContext
 import dev.judocards.app.data.Credits
 import dev.judocards.app.data.Links
 import dev.judocards.app.ui.components.TechniqueImage
-import dev.judocards.app.ui.components.VideoDialog
 import dev.judocards.app.ui.components.openUrl
 import dev.judocards.app.ui.components.rememberTechniqueImage
 
@@ -207,7 +206,6 @@ private fun TechniqueDetailDialog(
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
-    var playing by remember { mutableStateOf(false) }
     val hasPicture = rememberTechniqueImage(technique.id) != null
     val credit = Credits.byId[technique.id] ?: if (hasPicture) Credits.hultstrom else null
 
@@ -276,20 +274,9 @@ private fun TechniqueDetailDialog(
                             selected = false,
                             onClick = { openUrl(context, "https://www.youtube.com/watch?v=$id") },
                         )
-                        FilterChip(label = "play in app", selected = false, onClick = { playing = true })
                     }
                 }
             }
         },
     )
-
-    if (playing) {
-        Links.video[technique.id]?.let { id ->
-            VideoDialog(
-                videoId = id,
-                watchUrl = "https://www.youtube.com/watch?v=$id",
-                onDismiss = { playing = false },
-            )
-        }
-    }
 }
