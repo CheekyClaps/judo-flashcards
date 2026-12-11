@@ -1,18 +1,22 @@
 # Beta checklist
 
-The repo is public during alpha so the in-app update check can read the
-GitHub releases. Beta flips that around.
+The repo stays public through the beta so the in-app update check keeps
+reading the GitHub releases and the APK stays referenceable. (The original
+plan flipped it private at beta; that is deferred — see item 2.)
 
 ## Before beta
 
-1. **Signing**: generate a release keystore OUTSIDE the repo
-   (`~/.judo-cards/release.keystore`), add a `signingConfigs.release`
-   reading it from a git-ignored `keystore.properties`, and release the
-   release build. Alpha installs are debug-signed: switching keys means
-   uninstall first, which wipes progress (`filesDir` store) — warn users.
-2. **Repo visibility**: `gh repo edit CheekyClaps/judo-flashcards --visibility
-   private`. The update check then fails silently (by design); ship beta
-   updates through the club channel or a public release page instead.
+1. **Signing**: done — the release variant is signed with a dedicated beta
+   keystore OUTSIDE the repo (`~/.judo-cards/release.keystore`, alias
+   `judocards`), wired in via `~/.judo-cards/keystore.properties` (mode 600,
+   read by `app/build.gradle.kts`). Back up `~/.judo-cards/` — losing it
+   means no more updates. The beta key differs from the alpha debug key, so
+   beta does NOT install over alphas: uninstall first, which wipes progress
+   (`filesDir` store) — warn users.
+2. **Repo visibility**: the beta keeps the repo PUBLIC (decided 2026-12-11),
+   so the update check keeps working and the APK stays referenceable on
+   GitHub. Going private later would pause the update check silently — ship
+   those updates through the club channel instead.
 3. **Version**: bump `versionCode` + `versionName` in `app/build.gradle.kts`;
    the release tag must be exactly `v<versionName>`.
 4. **Permissions**: INTERNET is declared for the update check only. On normal
@@ -24,10 +28,11 @@ GitHub releases. Beta flips that around.
 5. **Data**: one JSON store (`data/Store.kt`); confirm a beta install over an
    alpha keeps known cards, goals and test history (same package, same key).
 
-## Alpha flow (current)
+## Release flow (current)
 
-- `scripts/release.sh` — assembleDebug, copy the APK to
-  `judo-cards-<version>-debug.apk`, `gh release create v<version> --prerelease`.
+- `scripts/release.sh` — assembleRelease (signed with the beta keystore in
+  `~/.judo-cards/`), copy the APK to `judo-cards-<version>-release.apk`,
+  `gh release create v<version> --prerelease`.
 - The app checks once per launch; a newer tag opens the update dialog,
   downloads to `filesDir/updates/` and hands the APK to the system installer
   (the user confirms — Android has no silent install path).

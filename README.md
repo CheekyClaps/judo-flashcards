@@ -49,9 +49,20 @@ exam guidelines), guarded by unit tests in `app/src/test/`.
 
 Next steps:
 
-1. Beta: release signing and repo visibility — see `docs/beta.md`.
-2. SRS-style reordering of the flashcard deck (currently plain order).
-3. More did-you-know topics as the section grows.
+1. SRS-style reordering of the flashcard deck (currently plain order).
+2. More did-you-know topics as the section grows.
+
+## Download
+
+The latest beta APK lives on the releases page:
+**https://github.com/CheekyClaps/judo-flashcards/releases**
+
+Sideload it (the system installer asks once for "install unknown apps" if it
+has not been granted). The beta is signed with a dedicated key, so it does
+NOT install over the earlier alpha builds — uninstall the alpha first (that
+wipes progress). On normal Android the INTERNET permission for the update
+check is granted at install; on GrapheneOS enable it once in the app's
+settings.
 
 ## Build & run
 
@@ -67,14 +78,14 @@ debugging on. Stack: AGP 9.5 / Kotlin 2.4 / Compose BOM 2026.09 / minSdk 26.
 **GrapheneOS notes:** the hardened Vanadium WebView cannot render YouTube's
 player at all (black embed, degraded watch page, dead touches), so there is
 no in-app player; the `youtube` chip opens the video in the browser instead.
-The app's only network traffic is the alpha update check against the GitHub
+The app's only network traffic is the update check against the GitHub
 releases; every content link opens via an intent. On normal Android that
 permission is granted at install; on GrapheneOS enable Internet for the app
 once in its settings.
 
 The UI is English + Dutch (per-app language switch on the home screen), and
-alpha builds check GitHub releases for a newer version and offer to download
-and install it.
+builds check GitHub releases for a newer version and offer to download and
+install it.
 
 ## Research notes
 

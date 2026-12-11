@@ -1,3 +1,6 @@
+import java.io.File
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     // AGP 9 has built-in Kotlin: no org.jetbrains.kotlin.android here.
@@ -7,6 +10,15 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
+// Release signing lives OUTSIDE the repo (docs/beta.md): the keystore and its
+// password are in ~/.judo-cards/, read from here. A fresh clone without that
+// file builds an unsigned release — fine, only the maintainer publishes.
+val releaseKeystore = Properties().apply {
+    val f = File(System.getProperty("user.home"), ".judo-cards/keystore.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+val hasReleaseKeystore = releaseKeystore.getProperty("storeFile") != null
+
 android {
     namespace = "dev.judocards.app"
     compileSdk = 37
@@ -15,13 +27,30 @@ android {
         applicationId = "dev.judocards.app"
         minSdk = 26
         targetSdk = 37
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
+    }
+
+    signingConfigs {
+        // Beta uses a dedicated keystore (docs/beta.md). It is NOT the debug
+        // key, so beta installs do NOT stack on the alpha debug builds:
+        // users uninstall the alpha first, which wipes progress.
+        create("release") {
+            if (hasReleaseKeystore) {
+                storeFile = File(releaseKeystore.getProperty("storeFile"))
+                storePassword = releaseKeystore.getProperty("storePassword")
+                keyAlias = releaseKeystore.getProperty("keyAlias")
+                keyPassword = releaseKeystore.getProperty("keyPassword")
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
+            if (hasReleaseKeystore) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 
