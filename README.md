@@ -68,7 +68,9 @@ debugging on. Stack: AGP 9.5 / Kotlin 2.4 / Compose BOM 2026.09 / minSdk 26.
 player at all (black embed, degraded watch page, dead touches), so there is
 no in-app player; the `youtube` chip opens the video in the browser instead.
 The app's only network traffic is the alpha update check against the GitHub
-releases; every content link opens via an intent.
+releases; every content link opens via an intent. On normal Android that
+permission is granted at install; on GrapheneOS enable Internet for the app
+once in its settings.
 
 The UI is English + Dutch (per-app language switch on the home screen), and
 alpha builds check GitHub releases for a newer version and offer to download

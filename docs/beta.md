@@ -15,8 +15,12 @@ GitHub releases. Beta flips that around.
    updates through the club channel or a public release page instead.
 3. **Version**: bump `versionCode` + `versionName` in `app/build.gradle.kts`;
    the release tag must be exactly `v<versionName>`.
-4. **Permissions**: INTERNET is declared for the update check only. Re-check
-   the store listing text mentions it if the app ever goes to a store.
+4. **Permissions**: INTERNET is declared for the update check only. On normal
+   Android it is a normal permission, granted at install — nothing to do. On
+   GrapheneOS the user enables it once: Settings → Apps → Judo Cards →
+   Permissions → Internet. Until then the check silently skips (the deck and
+   everything else keep working). Re-check the store listing text mentions it
+   if the app ever goes to a store.
 5. **Data**: one JSON store (`data/Store.kt`); confirm a beta install over an
    alpha keeps known cards, goals and test history (same package, same key).
 
