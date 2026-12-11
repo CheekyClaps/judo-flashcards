@@ -147,6 +147,9 @@ fun HomeScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
         DidYouKnowSection()
 
         Spacer(Modifier.height(8.dp))
+        GoalsSection(store = store)
+
+        Spacer(Modifier.height(8.dp))
         Text(
             text = "112 cards: 68 nage-waza, 32 katame-waza, 5 ukemi, 7 kata. " +
                 "Belt mapping follows the JBN kyu exam guidelines.",

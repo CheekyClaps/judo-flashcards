@@ -113,7 +113,7 @@ fun schemeFor(slot: DaySlot): ColorScheme {
 /**
  * The light counterpart: same brand accents, paper-blue surfaces and a deep
  * gold primary so the gold stays readable on light backgrounds. Chosen from
- * the theme dialog; dark remains the default.
+ * the theme dialog; light is the default.
  */
 fun lightScheme(): ColorScheme = lightColorScheme(
     primary = Color(0xFF775A00),

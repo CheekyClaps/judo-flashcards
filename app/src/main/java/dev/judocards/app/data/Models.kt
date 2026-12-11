@@ -68,3 +68,12 @@ data class DeckFilter(
 }
 /** Light/dark preference, persisted in the store. */
 enum class ThemeMode { DARK, LIGHT, SYSTEM }
+
+/** A sensei-set checklist: a named list of techniques to learn, with done marks. */
+@Serializable
+data class Goal(
+    val id: String,
+    val name: String,
+    val ids: List<String>,
+    val done: MutableSet<String> = mutableSetOf(),
+)

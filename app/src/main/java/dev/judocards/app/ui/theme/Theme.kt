@@ -73,7 +73,7 @@ private val JudoTypography = Typography()
  * dark. Colour morph is slow (1.6s) so the change is felt, not noticed.
  */
 @Composable
-fun JudoTheme(mode: ThemeMode = ThemeMode.DARK, content: @Composable () -> Unit) {
+fun JudoTheme(mode: ThemeMode = ThemeMode.LIGHT, content: @Composable () -> Unit) {
     val dark = when (mode) {
         ThemeMode.DARK -> true
         ThemeMode.LIGHT -> false
