@@ -21,6 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -58,21 +59,28 @@ fun CardsScreen(store: Store, modifier: Modifier = Modifier) {
 
     var belt by remember { mutableStateOf(Belt.NONE) }
     var category by remember { mutableStateOf<Category?>(null) }
+    var skipKnown by rememberSaveable { mutableStateOf(true) }
     var index by remember { mutableIntStateOf(0) }
     var flipped by remember { mutableStateOf(false) }
 
+    // Shuffled once per filter change so sessions don't run in deck order.
     val deck = remember(belt, category) {
         Techniques.all.filter { t ->
             if (category != null && t.category != category) return@filter false
             if (belt != Belt.NONE && (t.belt.rank < 0 || t.belt.rank > belt.rank)) return@filter false
             true
-        }
+        }.shuffled()
+    }
+    // Known cards are filtered out of the shuffled list (not reshuffled), so
+    // marking a card keeps the order of the rest stable.
+    val activeDeck = remember(deck, skipKnown, known) {
+        if (skipKnown) deck.filter { !known.contains(it.id) } else deck
     }
 
     // Clamp the index whenever the deck shrinks.
-    val safeIndex = index.coerceIn(0, (deck.size - 1).coerceAtLeast(0))
-    val card = deck.getOrNull(safeIndex)
-    val deckKnown = deck.count { known.contains(it.id) }
+    val safeIndex = index.coerceIn(0, (activeDeck.size - 1).coerceAtLeast(0))
+    val card = activeDeck.getOrNull(safeIndex)
+    val deckKnown = activeDeck.count { known.contains(it.id) }
 
     Column(
         modifier = modifier
@@ -111,6 +119,15 @@ fun CardsScreen(store: Store, modifier: Modifier = Modifier) {
             }
         }
 
+        // Deck options
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip(
+                label = "skip known",
+                selected = skipKnown,
+                onClick = { skipKnown = !skipKnown; index = 0; flipped = false },
+            )
+        }
+
         if (card == null) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text(
@@ -128,13 +145,13 @@ fun CardsScreen(store: Store, modifier: Modifier = Modifier) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "${safeIndex + 1} / ${deck.size}",
+                text = "${safeIndex + 1} / ${activeDeck.size}",
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
             )
             Text(
-                text = "$deckKnown known in this deck",
+                text = if (skipKnown) "known cards are skipped" else "$deckKnown known in this deck",
                 fontSize = 12.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -157,7 +174,7 @@ fun CardsScreen(store: Store, modifier: Modifier = Modifier) {
                 label = "still learning",
                 onClick = {
                     store.setKnown(card.id, false)
-                    index = (safeIndex + 1) % deck.size
+                    index = (safeIndex + 1) % activeDeck.size
                     flipped = false
                 },
                 modifier = Modifier.weight(1f),
@@ -166,7 +183,9 @@ fun CardsScreen(store: Store, modifier: Modifier = Modifier) {
                 label = "got it",
                 onClick = {
                     store.setKnown(card.id, true)
-                    index = (safeIndex + 1) % deck.size
+                    // With skip-known on the card leaves the deck; the next
+                    // one slides into this slot, so keep the index.
+                    if (!skipKnown) index = (safeIndex + 1) % activeDeck.size
                     flipped = false
                 },
                 modifier = Modifier.weight(1f),

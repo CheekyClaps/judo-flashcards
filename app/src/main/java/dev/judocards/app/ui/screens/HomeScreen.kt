@@ -10,11 +10,16 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.runtime.collectAsState
@@ -51,6 +56,7 @@ fun HomeScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
     val total = Techniques.all.size
     val knownCount = known.size
     val greeting = slotFor(LocalTime.now().hour).greeting
+    var showCredits by remember { mutableStateOf(false) }
 
     Column(
         modifier = modifier
@@ -141,13 +147,66 @@ fun HomeScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
             fontSize = 12.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Text(
-            text = "Pictures: Michael Hultström (CC BY-SA 3.0) and Wikipedia " +
-                "contributors (CC BY / CC BY-SA / CC0); each picture's credit " +
-                "is shown on its card.",
-            fontSize = 11.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        GhostButton(label = "credits & about", onClick = { showCredits = true })
         Spacer(Modifier.height(16.dp))
     }
+
+    if (showCredits) {
+        CreditsDialog(onDismiss = { showCredits = false })
+    }
+}
+
+/** The thank-you + passion-project explainer (user request: a credits section). */
+@Composable
+private fun CreditsDialog(onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        shape = MaterialTheme.shapes.extraLargeIncreased,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        confirmButton = {
+            TextButton(onClick = onDismiss) {
+                Text("CLOSE", fontWeight = FontWeight.Bold)
+            }
+        },
+        title = {
+            Text(
+                text = "Credits & about",
+                fontWeight = FontWeight.Black,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        },
+        text = {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Text(
+                    text = "Judo Cards is a passion project: a way to help me and everyone " +
+                        "on the same mat with our judo journey — learning the Japanese names " +
+                        "of the techniques, one card at a time.",
+                    fontSize = 14.sp,
+                )
+                Text(
+                    text = "Thank you to the Kodokan for the mastery and the examples: their " +
+                        "demonstrations are the clearly best examples of the techniques on " +
+                        "the internet.",
+                    fontSize = 14.sp,
+                )
+                Text(
+                    text = "Thank you to the artists: Michael Hultström (CC BY-SA 3.0) for " +
+                        "the illustrations, and the Wikipedia contributors (CC BY / CC BY-SA " +
+                        "/ CC0 / public domain) for the example photos. Every picture's " +
+                        "author and licence is shown on its card.",
+                    fontSize = 14.sp,
+                )
+                Text(
+                    text = "Videos: the KODOKAN × IJF Academy “100 Techniques” playlist. " +
+                        "Belt mapping follows the Judo Bond Nederland (JBN) kyu exam " +
+                        "guidelines.",
+                    fontSize = 14.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        },
+    )
 }
