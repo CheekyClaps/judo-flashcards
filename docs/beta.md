@@ -25,8 +25,9 @@ plan flipped it private at beta; that is deferred — see item 2.)
    Permissions → Internet. Until then the check silently skips (the deck and
    everything else keep working). Re-check the store listing text mentions it
    if the app ever goes to a store.
-5. **Data**: one JSON store (`data/Store.kt`); confirm a beta install over an
-   alpha keeps known cards, goals and test history (same package, same key).
+5. **Data**: one JSON store (`data/Store.kt`). Same-key installs (beta over
+   beta) keep known cards, goals and test history. The alpha→beta step is the
+   exception — different key, so uninstall first (item 1), which wipes it.
 
 ## Release flow (current)
 
