@@ -149,13 +149,13 @@ fun HomeScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
         GhostButton(label = stringResource(R.string.home_browse), onClick = { onQuickStart(TAB_REFERENCE) })
         GhostButton(label = stringResource(R.string.home_take_test), onClick = { onQuickStart(TAB_TEST) })
 
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(18.dp))
         DidYouKnowSection()
 
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(18.dp))
         GoalsSection(store = store)
 
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(18.dp))
         Text(
             text = stringResource(R.string.home_deck_line),
             fontSize = 12.sp,

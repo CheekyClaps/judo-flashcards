@@ -13,6 +13,28 @@ object Trivia {
         val noteNl: String,
     )
 
+    data class Grip(val text: String, val textNl: String)
+
+    /** Grip-fighting notes for the did-you-know section. */
+    val grips = listOf(
+        Grip(
+            "The standard grip is one hand in the sleeve, one in the collar — every JBN throw starts from a correct kumi-kata.",
+            "De standaardgreep is één hand in de mouw en één in de kraag — elke JBN-worp begint bij een correcte kumi-kata.",
+        ),
+        Grip(
+            "Leg grabs and attacks below the knee are banned in IJF competition since 2010.",
+            "Been grepen en aanvallen onder de knie zijn sinds 2010 verboden in de IJF-competitie.",
+        ),
+        Grip(
+            "Grip fighting (kumi-tori) is a skill of its own: take or break the grip before you attack.",
+            "Greepvechten (kumi-tori) is een vaardigheid op zich: neem of breekt de greep voordat je aanvalt.",
+        ),
+        Grip(
+            "The grip is trained on both sides too: the JBN exams ask every tachi-waza and ne-waza on migi and hidari.",
+            "De greep wordt ook aan beide kanten getraind: bij de JBN-examens geldt elke tachi-waza en ne-waza op migi en hidari.",
+        ),
+    )
+
     /** Short, excellent examples by the legends — like Koga's seoi-nage. */
     val legends = listOf(
         Legend(

@@ -38,6 +38,7 @@ import dev.judocards.app.ui.components.openUrl
 private enum class Topic(val titleRes: Int, val blurbRes: Int) {
     TOP15(R.string.dyk_topic_top15, R.string.dyk_blurb_top15),
     LEGENDS(R.string.dyk_topic_legends, R.string.dyk_blurb_legends),
+    KUMI(R.string.dyk_topic_kumi, R.string.dyk_blurb_kumi),
 }
 
 /**
@@ -78,6 +79,7 @@ fun DidYouKnowSection(modifier: Modifier = Modifier) {
     when (open) {
         Topic.TOP15 -> TopThrowsDialog(onDismiss = { open = null })
         Topic.LEGENDS -> LegendsDialog(onDismiss = { open = null })
+        Topic.KUMI -> KumiDialog(onDismiss = { open = null })
         null -> Unit
     }
 }
@@ -178,6 +180,41 @@ private fun LegendsDialog(onDismiss: () -> Unit) {
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
+                }
+            }
+        },
+    )
+}
+/** Grip-fighting notes: short, purposeful lines, one per idea. */
+@Composable
+private fun KumiDialog(onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        shape = MaterialTheme.shapes.extraLargeIncreased,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        confirmButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.common_close), fontWeight = FontWeight.Bold)
+            }
+        },
+        title = {
+            Text(
+                text = stringResource(R.string.dyk_kumi_title),
+                fontWeight = FontWeight.Black,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        },
+        text = {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Trivia.grips.forEach { g ->
+                    Text(
+                        text = if (isDutch()) g.textNl else g.text,
+                        fontSize = 13.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             }
         },
