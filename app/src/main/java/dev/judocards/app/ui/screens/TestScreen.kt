@@ -45,6 +45,7 @@ import dev.judocards.app.ui.components.GhostButton
 import dev.judocards.app.ui.components.PrimaryButton
 import dev.judocards.app.ui.components.SectionLabel
 import dev.judocards.app.ui.components.rememberTechniqueImage
+import dev.judocards.app.ui.meaningText
 import java.time.LocalDate
 
 private enum class Phase { SETUP, TESTING, RESULTS }
@@ -222,7 +223,7 @@ fun TestScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
                             )
                         } else {
                             Text(
-                                text = q.technique.meaning.replaceFirstChar { it.uppercase() },
+                                text = q.technique.meaningText().replaceFirstChar { it.uppercase() },
                                 fontSize = 24.sp,
                                 fontWeight = FontWeight.Bold,
                             )
@@ -311,7 +312,7 @@ fun TestScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
                             container = MaterialTheme.colorScheme.surfaceContainer,
                         ) {
                             Text("${t.romaji} · ${t.kanji}", fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                            Text(t.meaning, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(t.meaningText(), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }

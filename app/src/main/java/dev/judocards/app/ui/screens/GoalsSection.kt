@@ -35,12 +35,14 @@ import dev.judocards.app.R
 import dev.judocards.app.data.Belt
 import dev.judocards.app.data.Goal
 import dev.judocards.app.data.Store
+import dev.judocards.app.data.TechFlag
 import dev.judocards.app.data.Technique
 import dev.judocards.app.data.Techniques
 import dev.judocards.app.ui.components.CardShell
 import dev.judocards.app.ui.components.FilterChip
 import dev.judocards.app.ui.components.GhostButton
 import dev.judocards.app.ui.components.SectionLabel
+import dev.judocards.app.ui.meaningText
 import java.util.UUID
 
 private val goalBelts = listOf(Belt.YELLOW, Belt.ORANGE, Belt.GREEN, Belt.BLUE, Belt.BROWN)
@@ -113,6 +115,7 @@ fun GoalsSection(store: Store, modifier: Modifier = Modifier) {
 private fun NewGoalDialog(store: Store, onDismiss: () -> Unit) {
     var name by remember { mutableStateOf("") }
     var belt by remember { mutableStateOf(Belt.YELLOW) }
+    var youthSafe by remember { mutableStateOf(false) }
     // Resolved in composable context so the onClick lambda can use it.
     val defaultName = stringResource(R.string.goals_default_name, stringResource(belt.labelRes))
 
@@ -123,7 +126,12 @@ private fun NewGoalDialog(store: Store, onDismiss: () -> Unit) {
         confirmButton = {
             TextButton(
                 onClick = {
-                    val ids = Techniques.all.filter { t -> t.belt.rank in 0..belt.rank }.map { it.id }
+                    val ids = Techniques.all
+                        .filter { t ->
+                            t.belt.rank in 0..belt.rank &&
+                                (!youthSafe || !t.flags.contains(TechFlag.FORBIDDEN))
+                        }
+                        .map { it.id }
                     store.addGoal(
                         Goal(
                             id = UUID.randomUUID().toString(),
@@ -164,12 +172,21 @@ private fun NewGoalDialog(store: Store, onDismiss: () -> Unit) {
                 ) {
                     goalBelts.forEach { b ->
                         FilterChip(
-                            label = stringResource(b.labelRes),
+                            label = stringResource(
+                                R.string.goals_belt_age,
+                                stringResource(b.labelRes),
+                                b.minAge,
+                            ),
                             selected = belt == b,
                             onClick = { belt = b },
                         )
                     }
                 }
+                FilterChip(
+                    label = stringResource(R.string.goals_youth_safe),
+                    selected = youthSafe,
+                    onClick = { youthSafe = !youthSafe },
+                )
             }
         },
     )
@@ -245,7 +262,7 @@ private fun GoalRow(technique: Technique, done: Boolean, onClick: () -> Unit) {
         Column {
             Text(technique.romaji, fontSize = 14.sp, fontWeight = FontWeight.Bold)
             Text(
-                "${technique.kanji} · ${technique.meaning}",
+                "${technique.kanji} · ${technique.meaningText()}",
                 fontSize = 12.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

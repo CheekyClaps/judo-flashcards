@@ -51,6 +51,8 @@ import dev.judocards.app.data.Links
 import dev.judocards.app.ui.components.TechniqueImage
 import dev.judocards.app.ui.components.openUrl
 import dev.judocards.app.ui.components.rememberTechniqueImage
+import dev.judocards.app.ui.factText
+import dev.judocards.app.ui.meaningText
 
 private val refBelts = listOf(Belt.NONE, Belt.YELLOW, Belt.ORANGE, Belt.GREEN, Belt.BLUE, Belt.BROWN)
 
@@ -187,7 +189,7 @@ private fun TechniqueRow(technique: Technique, isKnown: Boolean, onClick: () -> 
                     )
                 }
                 Text(
-                    text = "${technique.kanji} · ${technique.meaning}",
+                    text = "${technique.kanji} · ${technique.meaningText()}",
                     fontSize = 13.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -243,7 +245,7 @@ private fun TechniqueDetailDialog(
                     )
                 }
                 Spacer(Modifier.height(10.dp))
-                Text(technique.meaning.replaceFirstChar { it.uppercase() }, fontSize = 15.sp)
+                Text(technique.meaningText().replaceFirstChar { it.uppercase() }, fontSize = 15.sp)
                 Spacer(Modifier.height(10.dp))
                 BeltBadge(technique.belt)
                 Spacer(Modifier.height(8.dp))
@@ -254,7 +256,7 @@ private fun TechniqueDetailDialog(
                         Tag(flag.name.lowercase().replace('_', ' '))
                     }
                 }
-                technique.fact?.let { fact ->
+                technique.factText()?.let { fact ->
                     Spacer(Modifier.height(12.dp))
                     Text(fact, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }

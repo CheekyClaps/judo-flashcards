@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.judocards.app.R
 import dev.judocards.app.data.Trivia
+import dev.judocards.app.ui.isDutch
 import dev.judocards.app.ui.components.CardShell
 import dev.judocards.app.ui.components.PrimaryButton
 import dev.judocards.app.ui.components.SectionLabel
@@ -116,7 +117,7 @@ private fun TopThrowsDialog(onDismiss: () -> Unit) {
                         Column {
                             Text("${t.romaji} · ${t.kanji}", fontSize = 15.sp, fontWeight = FontWeight.Bold)
                             Text(
-                                t.why,
+                                if (isDutch()) t.whyNl else t.why,
                                 fontSize = 13.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -166,9 +167,13 @@ private fun LegendsDialog(onDismiss: () -> Unit) {
                             }
                             .padding(vertical = 4.dp),
                     ) {
-                        Text(l.title, fontSize = 14.sp, color = MaterialTheme.colorScheme.primary)
                         Text(
-                            l.note,
+                            if (isDutch()) l.titleNl else l.title,
+                            fontSize = 14.sp,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                        Text(
+                            if (isDutch()) l.noteNl else l.note,
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

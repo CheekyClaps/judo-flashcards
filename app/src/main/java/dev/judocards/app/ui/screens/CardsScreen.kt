@@ -47,6 +47,8 @@ import dev.judocards.app.ui.components.PrimaryButton
 import dev.judocards.app.ui.components.SectionLabel
 import dev.judocards.app.ui.components.Tag
 import dev.judocards.app.ui.components.rememberTechniqueImage
+import dev.judocards.app.ui.factText
+import dev.judocards.app.ui.meaningText
 import dev.judocards.app.ui.theme.Judo
 
 /** Belts that actually have techniques in the deck (white/black are empty). */
@@ -237,7 +239,7 @@ fun FlashCard(
                 } else {
                     // No illustration for this one: the meaning is the prompt.
                     Text(
-                        text = technique.meaning.replaceFirstChar { it.uppercase() },
+                        text = technique.meaningText().replaceFirstChar { it.uppercase() },
                         fontSize = 26.sp,
                         fontWeight = FontWeight.Bold,
                         textAlign = TextAlign.Center,
@@ -273,14 +275,14 @@ fun FlashCard(
                 )
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    text = technique.meaning,
+                    text = technique.meaningText(),
                     fontSize = 14.sp,
                     textAlign = TextAlign.Center,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Spacer(Modifier.height(12.dp))
                 BeltBadge(technique.belt)
-                technique.fact?.let { fact ->
+                technique.factText()?.let { fact ->
                     Spacer(Modifier.height(14.dp))
                     Text(
                         text = fact,

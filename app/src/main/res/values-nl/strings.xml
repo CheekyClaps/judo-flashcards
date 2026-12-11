@@ -71,6 +71,8 @@
     <string name="goals_new_title">Nieuw doel</string>
     <string name="goals_name_label">naam (bijv. wat mijn sensei wil)</string>
     <string name="goals_belt_label">Gordel (cumulatieve lijst, JBN-indeling):</string>
+    <string name="goals_belt_age">%1$s · %2$s jaar</string>
+    <string name="goals_youth_safe">jeugdveilig (geen 11+)</string>
     <string name="goals_create">MAAK</string>
     <string name="goals_default_name">%1$s-gordel doelen</string>
     <string name="goals_done_count">%1$d / %2$d klaar — tik op een regel om af te vinken.</string>
