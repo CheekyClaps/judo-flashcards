@@ -224,32 +224,44 @@ fun HomeScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
                         updateStatus = UpdateStatus.FAILED
                         return@launch
                     }
-                    // Android makes the user confirm an unknown-app install;
-                    // there is no silent path, by design.
-                    if (!context.packageManager.canRequestPackageInstalls()) {
-                        updateStatus = UpdateStatus.NEEDS_PERM
-                        context.startActivity(
-                            Intent(
-                                Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
-                                Uri.parse("package:${context.packageName}"),
-                            ),
-                        )
-                        return@launch
-                    }
+                    // No silent path, by design: with "always allow" the
+                    // installer opens straight away, with "ask every time" it
+                    // asks, and with "deny" the intent throws — then we send
+                    // the user to the settings page.
                     val uri = FileProvider.getUriForFile(
                         context,
                         "${context.packageName}.fileprovider",
                         file,
                     )
-                    context.startActivity(
-                        Intent(Intent.ACTION_VIEW, uri).apply {
-                            type = "application/vnd.android.package-archive"
-                            addFlags(
-                                Intent.FLAG_GRANT_READ_URI_PERMISSION or
-                                    Intent.FLAG_ACTIVITY_NEW_TASK,
+                    val installIntent = Intent(Intent.ACTION_VIEW).apply {
+                        // setDataAndType in one call: on this platform a
+                        // separate setType() after setData() wipes the data.
+                        setDataAndType(
+                            uri,
+                            "application/vnd.android.package-archive",
+                        )
+                        addFlags(
+                            Intent.FLAG_GRANT_READ_URI_PERMISSION or
+                                Intent.FLAG_ACTIVITY_NEW_TASK,
+                        )
+                    }
+                    val launched = runCatching {
+                        context.startActivity(installIntent)
+                    }.onFailure {
+                        android.util.Log.w("UpdateCheck", "install intent failed", it)
+                    }.isSuccess
+                    if (!launched) {
+                        updateStatus = UpdateStatus.NEEDS_PERM
+                        runCatching {
+                            context.startActivity(
+                                Intent(
+                                    Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                                    Uri.parse("package:${context.packageName}"),
+                                ),
                             )
-                        },
-                    )
+                        }
+                        return@launch
+                    }
                     updateStatus = UpdateStatus.IDLE
                 }
             },

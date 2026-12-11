@@ -5,6 +5,9 @@
          GitHub releases API (UpdateChecker). The deck still lives on this
          device and every content link opens in the browser via an intent. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Declaring this is what lets canRequestPackageInstalls() be called;
+         the user still grants "install unknown apps" in settings. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <application
         android:name=".JudoApp"

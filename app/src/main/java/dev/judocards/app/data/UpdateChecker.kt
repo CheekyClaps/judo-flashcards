@@ -20,7 +20,10 @@ import java.net.URL
 object UpdateChecker {
 
     private const val REPO = "CheekyClaps/judo-flashcards"
-    private const val API = "https://api.github.com/repos/$REPO/releases/latest"
+
+    // /releases/latest skips prereleases — and every alpha IS a prerelease.
+    // The list endpoint returns them newest-first, prereleases included.
+    private const val API = "https://api.github.com/repos/$REPO/releases?per_page=1"
     private const val UA = "judo-cards-app"
 
     data class Latest(
@@ -41,7 +44,9 @@ object UpdateChecker {
             setRequestProperty("User-Agent", UA)
         }
         val body = conn.inputStream.bufferedReader().readText()
-        val root = json.parseToJsonElement(body).jsonObject
+        val root = json.parseToJsonElement(body).jsonArray
+            .firstOrNull()?.jsonObject
+            ?: return@runCatching null
         val tag = root["tag_name"]?.jsonPrimitive?.content ?: return@runCatching null
         val assetUrl = root["assets"]?.jsonArray
             ?.firstNotNullOfOrNull { a ->

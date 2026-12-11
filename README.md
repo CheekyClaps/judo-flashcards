@@ -86,3 +86,17 @@ and install it.
   https://jbn.nl/media/6245-Kyu-Examenrichtlijnen-judo
 - Nage-no-kata and Katame-no-kata contents verified against the Kodokan kata
   textbook PDFs (kodokan.org).
+
+## Thanks
+
+- **Kodokan** — for the mastery and the examples. The Kodokan is the best in
+  the world, and the time and effort they take to show it to the world is
+  extraordinary: their demonstrations are the clearly best examples of the
+  techniques on the internet.
+- **The artists** — Michael Hultström (CC BY-SA 3.0) for the illustrations,
+  and the Wikipedia / Wikimedia Commons contributors (CC BY / CC BY-SA / CC0 /
+  public domain) for the example photos. Every picture's author and licence is
+  shown on its card and tracked in `scripts/credits.json`.
+- **judo club Norg and Bas, our sensei** — special thanks.
+- **JBN (Judo Bond Nederland)** — the kyu exam guidelines behind the belt
+  mapping and the grading context.
