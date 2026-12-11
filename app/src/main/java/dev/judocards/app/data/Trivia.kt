@@ -34,6 +34,11 @@ object Trivia {
             "The most dominant judoka in history.",
             "M0Dpv7XFijE",
         ),
+        Legend(
+            "Nage-no-kata, Dutch style — Cees Veen",
+            "How the kata lives in Dutch judo.",
+            "-5p5fueK500",
+        ),
     )
 
     /** High-percentage throws, ranked; romanisation matches the deck. */

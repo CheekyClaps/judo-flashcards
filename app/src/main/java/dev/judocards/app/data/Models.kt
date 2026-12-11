@@ -66,3 +66,5 @@ data class DeckFilter(
         return true
     }
 }
+/** Light/dark preference, persisted in the store. */
+enum class ThemeMode { DARK, LIGHT, SYSTEM }

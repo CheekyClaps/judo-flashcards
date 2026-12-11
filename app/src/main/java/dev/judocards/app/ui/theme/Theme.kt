@@ -2,6 +2,7 @@ package dev.judocards.app.ui.theme
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MotionScheme
@@ -16,6 +17,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
+import dev.judocards.app.data.ThemeMode
 import kotlinx.coroutines.delay
 import java.time.LocalTime
 
@@ -71,7 +73,12 @@ private val JudoTypography = Typography()
  * dark. Colour morph is slow (1.6s) so the change is felt, not noticed.
  */
 @Composable
-fun JudoTheme(content: @Composable () -> Unit) {
+fun JudoTheme(mode: ThemeMode = ThemeMode.DARK, content: @Composable () -> Unit) {
+    val dark = when (mode) {
+        ThemeMode.DARK -> true
+        ThemeMode.LIGHT -> false
+        ThemeMode.SYSTEM -> isSystemInDarkTheme()
+    }
     var slot by remember { mutableStateOf(slotFor(LocalTime.now().hour)) }
 
     LaunchedEffect(Unit) {
@@ -82,7 +89,8 @@ fun JudoTheme(content: @Composable () -> Unit) {
         }
     }
 
-    val base = schemeFor(slot)
+    // The daypart morph only means something in dark; light is a fixed ladder.
+    val base = if (dark) schemeFor(slot) else lightScheme()
     val morph = tween<Color>(durationMillis = 1600)
     val colorScheme = base.copy(
         background = animateColorAsState(base.background, morph, label = "bg-shift").value,

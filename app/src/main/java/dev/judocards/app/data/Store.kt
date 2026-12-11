@@ -22,6 +22,7 @@ data class TestResult(
 data class AppState(
     val known: MutableSet<String> = mutableSetOf(),
     val results: MutableList<TestResult> = mutableListOf(),
+    var themeMode: ThemeMode = ThemeMode.DARK,
 )
 
 /**
@@ -56,6 +57,8 @@ class Store(context: Context) {
     }
 
     fun addResult(result: TestResult) = update { s -> s.results.add(result) }
+
+    fun setThemeMode(mode: ThemeMode) = update { s -> s.themeMode = mode }
 
     val knownCount: Int get() = _state.value.known.size
 }

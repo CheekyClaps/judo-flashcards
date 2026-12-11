@@ -2,6 +2,7 @@ package dev.judocards.app.ui.theme
 
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 
 // --- Brand constants: exported so screens can hard-match the accent chips ---
@@ -108,3 +109,45 @@ fun schemeFor(slot: DaySlot): ColorScheme {
         outlineVariant = OutlineSoft,
     )
 }
+
+/**
+ * The light counterpart: same brand accents, paper-blue surfaces and a deep
+ * gold primary so the gold stays readable on light backgrounds. Chosen from
+ * the theme dialog; dark remains the default.
+ */
+fun lightScheme(): ColorScheme = lightColorScheme(
+    primary = Color(0xFF775A00),
+    onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFFFFE08A),
+    onPrimaryContainer = Color(0xFF241A00),
+    secondary = Color(0xFF3A4A78),
+    onSecondary = Color(0xFFFFFFFF),
+    secondaryContainer = Color(0xFFDCE6FF),
+    onSecondaryContainer = Color(0xFF0B1B3A),
+    tertiary = Color(0xFF4A2A6E),
+    onTertiary = Color(0xFFFFFFFF),
+    tertiaryContainer = Color(0xFFEBDCFF),
+    onTertiaryContainer = Color(0xFF2C0A4A),
+    background = Color(0xFFF2F5FA),
+    onBackground = Color(0xFF1A1B22),
+    surface = Color(0xFFFBFCFE),
+    onSurface = Color(0xFF1A1B22),
+    surfaceVariant = Color(0xFFE8EDF5),
+    onSurfaceVariant = Color(0xFF4A4C59),
+    surfaceTint = Color(0xFF775A00),
+    surfaceContainer = Color(0xFFE9EEF6),
+    surfaceContainerHigh = Color(0xFFE1E7F1),
+    surfaceContainerHighest = Color(0xFFDDE4EF),
+    surfaceContainerLow = Color(0xFFF1F4FA),
+    surfaceContainerLowest = Color(0xFFD8DEE9),
+    surfaceDim = Color(0xFFD8DEE9),
+    inverseSurface = Color(0xFF2E3038),
+    inverseOnSurface = Color(0xFFF1F1F6),
+    inversePrimary = Gold,
+    error = Color(0xFFA63A2E),
+    onError = Color(0xFFFFFFFF),
+    errorContainer = Color(0xFFFFDAD4),
+    onErrorContainer = Color(0xFF5C211C),
+    outline = Outline,
+    outlineVariant = Color(0xFFC9C5D2),
+)

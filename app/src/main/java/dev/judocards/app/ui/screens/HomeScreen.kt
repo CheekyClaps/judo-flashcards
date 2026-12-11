@@ -1,6 +1,5 @@
 package dev.judocards.app.ui.screens
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -28,16 +26,15 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.platform.LocalContext
 import dev.judocards.app.data.Category
 import dev.judocards.app.data.Store
 import dev.judocards.app.data.Techniques
-import dev.judocards.app.data.Trivia
+import dev.judocards.app.data.ThemeMode
 import dev.judocards.app.ui.components.CardShell
+import dev.judocards.app.ui.components.FilterChip
 import dev.judocards.app.ui.components.GhostButton
 import dev.judocards.app.ui.components.PrimaryButton
 import dev.judocards.app.ui.components.SectionLabel
-import dev.judocards.app.ui.components.openUrl
 import dev.judocards.app.ui.theme.slotFor
 import java.time.LocalTime
 
@@ -62,7 +59,7 @@ fun HomeScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
     val knownCount = known.size
     val greeting = slotFor(LocalTime.now().hour).greeting
     var showCredits by remember { mutableStateOf(false) }
-    var showTrivia by remember { mutableStateOf(false) }
+    var showTheme by remember { mutableStateOf(false) }
 
     Column(
         modifier = modifier
@@ -147,13 +144,16 @@ fun HomeScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
         GhostButton(label = "Take a test", onClick = { onQuickStart(TAB_TEST) })
 
         Spacer(Modifier.height(8.dp))
+        DidYouKnowSection()
+
+        Spacer(Modifier.height(8.dp))
         Text(
             text = "112 cards: 68 nage-waza, 32 katame-waza, 5 ukemi, 7 kata. " +
                 "Belt mapping follows the JBN kyu exam guidelines.",
             fontSize = 12.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        GhostButton(label = "did you know", onClick = { showTrivia = true })
+        GhostButton(label = "theme: ${state.themeMode.name.lowercase()}", onClick = { showTheme = true })
         GhostButton(label = "credits & about", onClick = { showCredits = true })
         Spacer(Modifier.height(16.dp))
     }
@@ -161,15 +161,22 @@ fun HomeScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
     if (showCredits) {
         CreditsDialog(onDismiss = { showCredits = false })
     }
-    if (showTrivia) {
-        DidYouKnowDialog(onDismiss = { showTrivia = false })
+    if (showTheme) {
+        ThemeDialog(
+            current = state.themeMode,
+            onPick = { store.setThemeMode(it) },
+            onDismiss = { showTheme = false },
+        )
     }
 }
 
-/** The infotainment section: ranked high-percentage throws + a featured watch. */
+/** Dark / light / system, persisted in the store. */
 @Composable
-private fun DidYouKnowDialog(onDismiss: () -> Unit) {
-    val context = LocalContext.current
+private fun ThemeDialog(
+    current: ThemeMode,
+    onPick: (ThemeMode) -> Unit,
+    onDismiss: () -> Unit,
+) {
     AlertDialog(
         onDismissRequest = onDismiss,
         shape = MaterialTheme.shapes.extraLargeIncreased,
@@ -181,62 +188,19 @@ private fun DidYouKnowDialog(onDismiss: () -> Unit) {
         },
         title = {
             Text(
-                text = "Did you know?",
+                text = "Theme",
                 fontWeight = FontWeight.Black,
                 color = MaterialTheme.colorScheme.primary,
             )
         },
         text = {
-            Column(
-                modifier = Modifier.verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Text(
-                    text = "Top 15 high-percentage throws — what to drill first:",
-                    fontSize = 13.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Trivia.topThrows.forEachIndexed { i, t ->
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Text(
-                            text = "${i + 1}",
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Black,
-                            color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.width(24.dp),
-                        )
-                        Column {
-                            Text("${t.romaji} · ${t.kanji}", fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                            Text(
-                                t.why,
-                                fontSize = 13.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                    }
-                }
-                Spacer(Modifier.height(6.dp))
-                Text(
-                    text = "Legends — short, excellent examples to watch:",
-                    fontSize = 13.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Trivia.legends.forEach { l ->
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable {
-                                openUrl(context, "https://www.youtube.com/watch?v=${l.videoId}")
-                            }
-                            .padding(vertical = 4.dp),
-                    ) {
-                        Text(l.title, fontSize = 14.sp, color = MaterialTheme.colorScheme.primary)
-                        Text(
-                            l.note,
-                            fontSize = 12.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ThemeMode.entries.forEach { m ->
+                    FilterChip(
+                        label = m.name.lowercase(),
+                        selected = current == m,
+                        onClick = { onPick(m) },
+                    )
                 }
             }
         },
@@ -285,6 +249,10 @@ private fun CreditsDialog(onDismiss: () -> Unit) {
                         "the illustrations, and the Wikipedia contributors (CC BY / CC BY-SA " +
                         "/ CC0 / public domain) for the example photos. Every picture's " +
                         "author and licence is shown on its card.",
+                    fontSize = 14.sp,
+                )
+                Text(
+                    text = "Special thanks to judo club Norg and to Bas, our sensei.",
                     fontSize = 14.sp,
                 )
                 Text(
