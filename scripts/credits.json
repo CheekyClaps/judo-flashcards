@@ -14,6 +14,11 @@
   "license": "video still (© Kodokan)",
   "url": "https://www.youtube.com/watch?v=D_0fFcoIbvY"
  },
+ "goshin-jutsu": {
+  "author": "Edmonton International Judo Championship",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:2024_EIJC_Kata_-_Kodokan_Goshin_Jutsu_kakaedori.jpg"
+ },
  "gyaku-juji-jime": {
   "author": "KODOKAN × IJF Academy",
   "license": "video still (© Kodokan)",
@@ -53,6 +58,11 @@
   "author": "Gotcha2",
   "license": "CC BY-SA 3.0",
   "url": "https://commons.wikimedia.org/wiki/File:4%E6%9C%AC%E7%9B%AE.JPG"
+ },
+ "ju-no-kata": {
+  "author": "Gotcha",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Ju_no_kata_in_competition_(crop).jpg"
  },
  "kami-shiho-gatame": {
   "author": "KODOKAN × IJF Academy",
@@ -134,10 +144,25 @@
   "license": "Public domain",
   "url": "https://commons.wikimedia.org/wiki/File:Kuzure-kesa-gatame235.jpg"
  },
+ "mae-mawari-ukemi": {
+  "author": "Efficient Judo",
+  "license": "video still (© Efficient Judo)",
+  "url": "https://www.youtube.com/watch?v=kbiLot6laks"
+ },
+ "mae-ukemi": {
+  "author": "Hoosic06",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Mae_ukemi.jpg"
+ },
  "morote-gari": {
   "author": "Judcosta",
   "license": "CC BY-SA 3.0",
   "url": "https://commons.wikimedia.org/wiki/File:Jud-morote-gari.gif"
+ },
+ "nage-no-kata": {
+  "author": "Sanshiro5304",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:「nage_no_Kata」2019.jpg"
  },
  "nami-juji-jime": {
   "author": "KODOKAN × IJF Academy",
@@ -294,6 +319,16 @@
   "license": "video still (© Kodokan)",
   "url": "https://www.youtube.com/watch?v=SBapox2M2dE"
  },
+ "ushiro-mawari-ukemi": {
+  "author": "Kyushin Ryu School of Jujitsu",
+  "license": "video still (© Kyushin Ryu)",
+  "url": "https://www.youtube.com/watch?v=itv21085LTk"
+ },
+ "ushiro-ukemi": {
+  "author": "Hoosic06",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Ushiro_ukemi.jpg"
+ },
  "yama-arashi": {
   "author": "KODOKAN × IJF Academy",
   "license": "video still (© Kodokan)",
@@ -303,5 +338,10 @@
   "author": "KODOKAN × IJF Academy",
   "license": "video still (© Kodokan)",
   "url": "https://www.youtube.com/watch?v=TT7XJVSEQxA"
+ },
+ "yoko-ukemi": {
+  "author": "Hoosic06",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Yoko_ukemi.jpg"
  }
 }
