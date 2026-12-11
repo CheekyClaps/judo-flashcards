@@ -100,6 +100,14 @@ install it.
 - Nage-no-kata and Katame-no-kata contents verified against the Kodokan kata
   textbook PDFs (kodokan.org).
 
+## License
+
+The code, docs and scripts are **all rights reserved** — see `LICENSE`. The
+source is public for transparency and for building the app for your own use;
+reusing or redistributing it needs permission. The bundled pictures are
+third-party CC-licensed media and keep their own licenses and attributions
+(see `LICENSE` and `scripts/credits.json`).
+
 ## Thanks
 
 - **Kodokan** — for the mastery and the examples. The Kodokan is the best in
