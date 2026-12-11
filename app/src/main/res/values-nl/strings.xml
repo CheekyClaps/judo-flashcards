@@ -91,7 +91,7 @@
     <string name="cards_skipped">bekende kaarten worden overgeslagen</string>
     <string name="cards_known_in">%1$d bekend in dit deck</string>
     <string name="cards_still">nog oefenen</string>
-    <string name="cards_got">gekend</string>
+    <string name="cards_got">ken ik!</string>
     <string name="cards_tap_reveal">tik om te onthullen</string>
     <string name="cards_known">bekend</string>
 
