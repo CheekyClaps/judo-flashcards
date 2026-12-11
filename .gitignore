@@ -11,3 +11,7 @@ build/
 .cxx
 # Kotlin build artifacts
 .kotlin
+# Agent notes live outside the repo (~/.judo-cards/AGENTS.md)
+AGENTS.md
+__pycache__/
+*.pyc
