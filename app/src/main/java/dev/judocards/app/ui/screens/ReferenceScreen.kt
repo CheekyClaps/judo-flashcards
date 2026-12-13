@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -36,6 +37,7 @@ import dev.judocards.app.data.Category
 import dev.judocards.app.data.Store
 import dev.judocards.app.data.Technique
 import dev.judocards.app.data.Techniques
+import dev.judocards.app.data.Trivia
 import dev.judocards.app.ui.components.BeltBadge
 import dev.judocards.app.ui.components.BeltDot
 import dev.judocards.app.ui.components.CardShell
@@ -51,6 +53,7 @@ import dev.judocards.app.data.Links
 import dev.judocards.app.ui.components.TechniqueImage
 import dev.judocards.app.ui.components.openUrl
 import dev.judocards.app.ui.components.rememberTechniqueImage
+import dev.judocards.app.ui.isDutch
 import dev.judocards.app.ui.factText
 import dev.judocards.app.ui.meaningText
 
@@ -68,9 +71,10 @@ fun ReferenceScreen(store: Store, modifier: Modifier = Modifier) {
     var dan by remember { mutableStateOf(0) }
     var category by remember { mutableStateOf<Category?>(null) }
     var oldSchool by remember { mutableStateOf(false) }
+    var query by remember { mutableStateOf("") }
     var selected by remember { mutableStateOf<Technique?>(null) }
 
-    val results = remember(belt, dan, category, oldSchool) {
+    val results = remember(belt, dan, category, oldSchool, query) {
         Techniques.all
             .filter { t ->
                 if (oldSchool && !t.isOldSchool) return@filter false
@@ -80,7 +84,10 @@ fun ReferenceScreen(store: Store, modifier: Modifier = Modifier) {
                 if (dan == 0 && belt != Belt.NONE && (t.belt.rank < 0 || t.belt.rank > belt.rank)) {
                     return@filter false
                 }
-                true
+                query.isBlank() ||
+                    t.romaji.contains(query, true) ||
+                    t.kanji.contains(query) ||
+                    t.meaning.contains(query, true)
             }
             .sortedBy { it.romaji.lowercase() }
     }
@@ -102,6 +109,14 @@ fun ReferenceScreen(store: Store, modifier: Modifier = Modifier) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
 
+        Spacer(Modifier.height(10.dp))
+        OutlinedTextField(
+            value = query,
+            onValueChange = { query = it },
+            label = { Text(stringResource(R.string.search_label)) },
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true,
+        )
         Spacer(Modifier.height(10.dp))
         SectionLabel(stringResource(R.string.label_belt))
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -276,6 +291,25 @@ fun TechniqueDetailDialog(
                 technique.factText()?.let { fact ->
                     Spacer(Modifier.height(12.dp))
                     Text(fact, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                // Legend examples that showcase this technique, linked in.
+                val legends = Trivia.legends.filter { it.techniqueId == technique.id }
+                if (legends.isNotEmpty()) {
+                    Spacer(Modifier.height(12.dp))
+                    Text(
+                        stringResource(R.string.dyk_legends_title),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    legends.forEach { l ->
+                        Spacer(Modifier.height(4.dp))
+                        FilterChip(
+                            label = if (isDutch()) l.titleNl else l.title,
+                            selected = false,
+                            onClick = { openUrl(context, "https://www.youtube.com/watch?v=${l.videoId}") },
+                        )
+                    }
                 }
                 // FlowRow so a chip that doesn't fit moves to the next line
                 // whole, instead of its label breaking mid-word.

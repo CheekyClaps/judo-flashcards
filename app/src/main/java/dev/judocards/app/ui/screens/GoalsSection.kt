@@ -21,6 +21,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,7 +37,6 @@ import dev.judocards.app.R
 import dev.judocards.app.data.Belt
 import dev.judocards.app.data.Goal
 import dev.judocards.app.data.Store
-import dev.judocards.app.data.TechFlag
 import dev.judocards.app.data.Technique
 import dev.judocards.app.data.Techniques
 import dev.judocards.app.ui.components.CardShell
@@ -116,14 +116,32 @@ fun GoalsSection(store: Store, modifier: Modifier = Modifier) {
     }
 }
 
-/** Name + belt preset (cumulative, JBN mapping); the list can grow after. */
+/** Techniques a belt preset starts with (cumulative, JBN mapping). */
+private fun beltPreset(belt: Belt): Set<String> =
+    Techniques.all.filter { t -> t.belt.rank in 0..belt.rank }.map { it.id }.toSet()
+
+/**
+ * Write your own goal: a name, a colour band that preselects its techniques,
+ * and a searchable move list to select / de-select on top of that.
+ */
 @Composable
 private fun NewGoalDialog(store: Store, onDismiss: () -> Unit) {
     var name by remember { mutableStateOf("") }
     var belt by remember { mutableStateOf(Belt.YELLOW) }
-    var youthSafe by remember { mutableStateOf(false) }
+    var query by remember { mutableStateOf("") }
+    var selected by remember { mutableStateOf(beltPreset(Belt.YELLOW)) }
+    // Switching belt re-seeds the preselection; manual picks reset with it.
+    LaunchedEffect(belt) { selected = beltPreset(belt) }
     // Resolved in composable context so the onClick lambda can use it.
     val defaultName = stringResource(R.string.goals_default_name, stringResource(belt.labelRes))
+    val shown = remember(query) {
+        Techniques.all.filter { t ->
+            query.isBlank() ||
+                t.romaji.contains(query, true) ||
+                t.kanji.contains(query) ||
+                t.meaning.contains(query, true)
+        }
+    }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -132,17 +150,11 @@ private fun NewGoalDialog(store: Store, onDismiss: () -> Unit) {
         confirmButton = {
             TextButton(
                 onClick = {
-                    val ids = Techniques.all
-                        .filter { t ->
-                            t.belt.rank in 0..belt.rank &&
-                                (!youthSafe || !t.flags.contains(TechFlag.FORBIDDEN))
-                        }
-                        .map { it.id }
                     store.addGoal(
                         Goal(
                             id = UUID.randomUUID().toString(),
                             name = name.ifBlank { defaultName },
-                            ids = ids,
+                            ids = selected.toList(),
                         ),
                     )
                     onDismiss()
@@ -167,32 +179,40 @@ private fun NewGoalDialog(store: Store, onDismiss: () -> Unit) {
                     label = { Text(stringResource(R.string.goals_name_label)) },
                     modifier = Modifier.fillMaxWidth(),
                 )
-                Text(
-                    text = stringResource(R.string.goals_belt_label),
-                    fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
                 Row(
                     modifier = Modifier.horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     goalBelts.forEach { b ->
                         FilterChip(
-                            label = stringResource(
-                                R.string.goals_belt_age,
-                                stringResource(b.labelRes),
-                                b.minAge,
-                            ),
+                            label = stringResource(b.labelRes),
                             selected = belt == b,
                             onClick = { belt = b },
                         )
                     }
                 }
-                FilterChip(
-                    label = stringResource(R.string.goals_youth_safe),
-                    selected = youthSafe,
-                    onClick = { youthSafe = !youthSafe },
+                OutlinedTextField(
+                    value = query,
+                    onValueChange = { query = it },
+                    label = { Text(stringResource(R.string.search_label)) },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
                 )
+                Column(
+                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    shown.forEach { t ->
+                        GoalRow(
+                            technique = t,
+                            done = selected.contains(t.id),
+                            onClick = {
+                                selected =
+                                    if (selected.contains(t.id)) selected - t.id else selected + t.id
+                            },
+                        )
+                    }
+                }
             }
         },
     )
@@ -216,25 +236,29 @@ private fun GoalDialog(store: Store, goal: Goal, onDismiss: () -> Unit) {
             )
         },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            // The whole body scrolls (not just the list) so the add and
+            // delete buttons at the bottom stay reachable on long lists.
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
                 Text(
                     text = stringResource(R.string.goals_done_count, goal.done.size, goal.ids.size),
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Column(
-                    modifier = Modifier.verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(2.dp),
-                ) {
-                    goal.ids.mapNotNull { Techniques.byId(it) }.forEach { t ->
-                        GoalRow(
-                            technique = t,
-                            done = goal.done.contains(t.id),
-                            onClick = { store.setGoalDone(goal.id, t.id, !goal.done.contains(t.id)) },
-                        )
-                    }
+                goal.ids.mapNotNull { Techniques.byId(it) }.forEach { t ->
+                    GoalRow(
+                        technique = t,
+                        done = goal.done.contains(t.id),
+                        onClick = { store.setGoalDone(goal.id, t.id, !goal.done.contains(t.id)) },
+                    )
                 }
-                GhostButton(label = stringResource(R.string.goals_add), onClick = { adding = true })
+                GhostButton(
+                    label = stringResource(R.string.goals_add),
+                    onClick = { adding = true },
+                    modifier = Modifier.fillMaxWidth(),
+                )
                 Spacer(Modifier.height(4.dp))
                 TextButton(
                     onClick = {

@@ -18,6 +18,7 @@
     <string name="dyk_wc_middle">midden</string>
     <string name="dyk_wc_heavy">zwaar</string>
     <string name="dyk_view_card">referentiekaart</string>
+    <string name="search_label">zoeken</string>
     <string name="belt_none">geen gradatie</string>
     <string name="belt_all">alles</string>
     <string name="belt_yellow">geel</string>
