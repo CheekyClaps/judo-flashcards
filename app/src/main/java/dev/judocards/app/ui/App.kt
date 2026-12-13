@@ -60,7 +60,7 @@ fun AppRoot(store: Store) {
     ) { innerPadding ->
         val contentModifier = Modifier.padding(innerPadding)
         when (tabs[tab]) {
-            Tab.HOME -> HomeScreen(store, contentModifier, onQuickStart = { tab = it })
+            Tab.HOME -> HomeScreen(store, contentModifier)
             Tab.CARDS -> CardsScreen(store, contentModifier)
             Tab.REFERENCE -> ReferenceScreen(store, contentModifier)
             Tab.TEST -> TestScreen(store, contentModifier, onQuickStart = { tab = it })

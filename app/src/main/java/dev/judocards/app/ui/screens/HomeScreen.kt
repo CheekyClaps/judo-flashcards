@@ -69,7 +69,7 @@ private fun categoryRows(known: Set<String>): List<CategoryRow> =
     }
 
 @Composable
-fun HomeScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) -> Unit = {}) {
+fun HomeScreen(store: Store, modifier: Modifier = Modifier) {
     val state by store.state.collectAsState()
     val known = state.known
     val total = Techniques.all.size
@@ -165,14 +165,8 @@ fun HomeScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
             }
         }
 
-        // Quick start
-        SectionLabel(stringResource(R.string.home_start))
-        PrimaryButton(label = stringResource(R.string.home_study), onClick = { onQuickStart(TAB_CARDS) })
-        GhostButton(label = stringResource(R.string.home_browse), onClick = { onQuickStart(TAB_REFERENCE) })
-        GhostButton(label = stringResource(R.string.home_take_test), onClick = { onQuickStart(TAB_TEST) })
-
         Spacer(Modifier.height(18.dp))
-        DidYouKnowSection()
+        DidYouKnowSection(store = store)
 
         Spacer(Modifier.height(18.dp))
         GoalsSection(store = store)
@@ -186,12 +180,18 @@ fun HomeScreen(store: Store, modifier: Modifier = Modifier, onQuickStart: (Int) 
         GhostButton(
             label = stringResource(R.string.home_theme, stringResource(state.themeMode.labelRes)),
             onClick = { showTheme = true },
+            modifier = Modifier.fillMaxWidth(),
         )
         GhostButton(
             label = stringResource(R.string.home_language, stringResource(langLabelRes())),
             onClick = { showLang = true },
+            modifier = Modifier.fillMaxWidth(),
         )
-        GhostButton(label = stringResource(R.string.home_credits), onClick = { showCredits = true })
+        GhostButton(
+            label = stringResource(R.string.home_credits),
+            onClick = { showCredits = true },
+            modifier = Modifier.fillMaxWidth(),
+        )
         Spacer(Modifier.height(16.dp))
     }
 

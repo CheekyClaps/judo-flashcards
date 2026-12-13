@@ -56,23 +56,33 @@ import dev.judocards.app.ui.meaningText
 
 private val refBelts = listOf(Belt.NONE, Belt.YELLOW, Belt.ORANGE, Belt.GREEN, Belt.BLUE, Belt.BROWN)
 
+/** Dan degrees offered in the reference belt filter (1e–3e dan). */
+private val refDans = listOf(1, 2, 3)
+
 @Composable
 fun ReferenceScreen(store: Store, modifier: Modifier = Modifier) {
     val state by store.state.collectAsState()
     val known = state.known
 
     var belt by remember { mutableStateOf(Belt.NONE) }
+    var dan by remember { mutableStateOf(0) }
     var category by remember { mutableStateOf<Category?>(null) }
     var oldSchool by remember { mutableStateOf(false) }
     var selected by remember { mutableStateOf<Technique?>(null) }
 
-    val results = remember(belt, category, oldSchool) {
-        Techniques.all.filter { t ->
-            if (oldSchool && !t.isOldSchool) return@filter false
-            if (category != null && t.category != category) return@filter false
-            if (belt != Belt.NONE && (t.belt.rank < 0 || t.belt.rank > belt.rank)) return@filter false
-            true
-        }
+    val results = remember(belt, dan, category, oldSchool) {
+        Techniques.all
+            .filter { t ->
+                if (oldSchool && !t.isOldSchool) return@filter false
+                if (category != null && t.category != category) return@filter false
+                // Dan grades aren't a technique attribute: a black belt's
+                // reference is the whole catalog. Kyu grades filter cumulatively.
+                if (dan == 0 && belt != Belt.NONE && (t.belt.rank < 0 || t.belt.rank > belt.rank)) {
+                    return@filter false
+                }
+                true
+            }
+            .sortedBy { it.romaji.lowercase() }
     }
 
     Column(
@@ -98,8 +108,15 @@ fun ReferenceScreen(store: Store, modifier: Modifier = Modifier) {
             items(refBelts) { b ->
                 FilterChip(
                     label = if (b == Belt.NONE) stringResource(R.string.belt_all) else stringResource(b.labelRes),
-                    selected = belt == b,
-                    onClick = { belt = b },
+                    selected = belt == b && dan == 0,
+                    onClick = { belt = b; dan = 0 },
+                )
+            }
+            items(refDans) { d ->
+                FilterChip(
+                    label = stringResource(R.string.belt_dan, d),
+                    selected = dan == d,
+                    onClick = { dan = d; belt = Belt.NONE },
                 )
             }
         }
@@ -203,7 +220,7 @@ private fun TechniqueRow(technique: Technique, isKnown: Boolean, onClick: () -> 
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun TechniqueDetailDialog(
+fun TechniqueDetailDialog(
     technique: Technique,
     isKnown: Boolean,
     onToggleKnown: () -> Unit,

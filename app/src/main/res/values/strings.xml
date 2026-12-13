@@ -11,6 +11,12 @@
     <!-- belts -->
     <string name="belt_white">white</string>
     <string name="belt_black">black</string>
+    <string name="belt_dan">%1de dan</string>
+    <string name="dyk_wc_all">all</string>
+    <string name="dyk_wc_light">light</string>
+    <string name="dyk_wc_middle">middle</string>
+    <string name="dyk_wc_heavy">heavy</string>
+    <string name="dyk_view_card">reference card</string>
     <string name="belt_none">no grade</string>
     <string name="belt_all">all</string>
     <string name="belt_yellow">yellow</string>

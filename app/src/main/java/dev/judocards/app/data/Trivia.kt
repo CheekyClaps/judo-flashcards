@@ -3,7 +3,18 @@ package dev.judocards.app.data
 /** Curated "did you know" content for the home screen. */
 object Trivia {
 
-    data class Throw(val romaji: String, val kanji: String, val why: String, val whyNl: String)
+    /**
+     * [weight] is a heuristic weight-class suitability bucket ("light" /
+     * "middle" / "heavy") for the top-15 filter — coaching guidance, not
+     * exam data; review with the club before treating it as authoritative.
+     */
+    data class Throw(
+        val romaji: String,
+        val kanji: String,
+        val why: String,
+        val whyNl: String,
+        val weight: String,
+    )
 
     data class Legend(
         val title: String,
@@ -11,6 +22,8 @@ object Trivia {
         val videoId: String,
         val titleNl: String,
         val noteNl: String,
+        /** Technique this legend showcases, for the reference-card link. */
+        val techniqueId: String? = null,
     )
 
     data class Grip(val text: String, val textNl: String)
@@ -43,6 +56,7 @@ object Trivia {
             "vgMxjmtPxRk",
             "Toshihiko Koga — goddelijke (ippon) seoi-nage",
             "De gouden standaard van de worp naar zijn naam.",
+            "seoi-nage",
         ),
         Legend(
             "Koga's seoi-nage in 60 seconds",
@@ -50,6 +64,7 @@ object Trivia {
             "6PBJSU8GyRc",
             "Koga's seoi-nage in 60 seconden",
             "Judomechanics legt uit waarom het werkt.",
+            "seoi-nage",
         ),
         Legend(
             "Ryoko Tani at Sydney 2000",
@@ -78,25 +93,26 @@ object Trivia {
             "-5p5fueK500",
             "Nage-no-kata, Nederlandse stijl — Cees Veen",
             "Hoe de kata leeft in het Nederlandse judo.",
+            "nage-no-kata",
         ),
     )
 
     /** High-percentage throws, ranked; romanisation matches the deck. */
     val topThrows = listOf(
-        Throw("uchi-mata", "内股", "Excellent scoring potential", "Uitstekend scorepotentieel"),
-        Throw("seoi-nage", "背負投", "Fast, powerful and versatile", "Snel, krachtig en veelzijdig"),
-        Throw("o-uchi-gari", "大内刈", "Great against forward pressure", "Sterk tegen voorwaartse druk"),
-        Throw("o-soto-gari", "大外刈", "Powerful and widely applicable", "Krachtig en breed toepasbaar"),
-        Throw("ko-uchi-gari", "小内刈", "Excellent for disrupting balance", "Uitstekend om het balans te verstoren"),
-        Throw("tai-otoshi", "体落", "Strong attacking option", "Sterke aanvalsmogelijkheid"),
-        Throw("harai-goshi", "払腰", "Effective against forward movement", "Effectief tegen voorwaartse beweging"),
-        Throw("de-ashi-barai", "出足払", "Great timing-based throw", "Prachtige timing-worp"),
-        Throw("sasae-tsurikomi-ashi", "支釣込足", "Useful against advancing opponents", "Handig tegen aanlopende tegenstanders"),
-        Throw("ko-soto-gari", "小外刈", "Useful as a counter and combination", "Handig als counter en als combinatie"),
-        Throw("sumi-gaeshi", "隅返", "Effective sacrifice throw", "Effectieve offerworp"),
-        Throw("soto-makikomi", "外巻込", "Strong rotational attack", "Sterke draaiende aanval"),
-        Throw("tani-otoshi", "谷落", "Effective counter in suitable situations", "Effectieve counter in geschikte situaties"),
-        Throw("tomoe-nage", "巴投", "Useful against strong forward pressure", "Handig tegen sterke voorwaartse druk"),
-        Throw("uki-waza", "浮技", "Effective sacrifice technique", "Effectieve offer techniek"),
+        Throw("uchi-mata", "内股", "Excellent scoring potential", "Uitstekend scorepotentieel", "middle"),
+        Throw("seoi-nage", "背負投", "Fast, powerful and versatile", "Snel, krachtig en veelzijdig", "middle"),
+        Throw("o-uchi-gari", "大内刈", "Great against forward pressure", "Sterk tegen voorwaartse druk", "light"),
+        Throw("o-soto-gari", "大外刈", "Powerful and widely applicable", "Krachtig en breed toepasbaar", "heavy"),
+        Throw("ko-uchi-gari", "小内刈", "Excellent for disrupting balance", "Uitstekend om het balans te verstoren", "light"),
+        Throw("tai-otoshi", "体落", "Strong attacking option", "Sterke aanvalsmogelijkheid", "heavy"),
+        Throw("harai-goshi", "払腰", "Effective against forward movement", "Effectief tegen voorwaartse beweging", "middle"),
+        Throw("de-ashi-barai", "出足払", "Great timing-based throw", "Prachtige timing-worp", "light"),
+        Throw("sasae-tsurikomi-ashi", "支釣込足", "Useful against advancing opponents", "Handig tegen aanlopende tegenstanders", "light"),
+        Throw("ko-soto-gari", "小外刈", "Useful as a counter and combination", "Handig als counter en als combinatie", "middle"),
+        Throw("sumi-gaeshi", "隅返", "Effective sacrifice throw", "Effectieve offerworp", "light"),
+        Throw("soto-makikomi", "外巻込", "Strong rotational attack", "Sterke draaiende aanval", "heavy"),
+        Throw("tani-otoshi", "谷落", "Effective counter in suitable situations", "Effectieve counter in geschikte situaties", "middle"),
+        Throw("tomoe-nage", "巴投", "Useful against strong forward pressure", "Handig tegen sterke voorwaartse druk", "heavy"),
+        Throw("uki-waza", "浮技", "Effective sacrifice technique", "Effectieve offer techniek", "light"),
     )
 }

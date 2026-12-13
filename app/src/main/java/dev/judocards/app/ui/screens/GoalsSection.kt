@@ -13,6 +13,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -46,6 +47,9 @@ import dev.judocards.app.ui.meaningText
 import java.util.UUID
 
 private val goalBelts = listOf(Belt.YELLOW, Belt.ORANGE, Belt.GREEN, Belt.BLUE, Belt.BROWN)
+
+/** Hard cap on sensei checklists, so the home screen stays scannable. */
+private const val MAX_GOALS = 5
 
 /**
  * The sensei checklist: named goals (belt presets or custom picks) with
@@ -98,7 +102,9 @@ fun GoalsSection(store: Store, modifier: Modifier = Modifier) {
                 )
             }
         }
-        GhostButton(label = stringResource(R.string.goals_new), onClick = { newGoal = true })
+        if (state.goals.size < MAX_GOALS) {
+            GhostButton(label = stringResource(R.string.goals_new), onClick = { newGoal = true })
+        }
     }
 
     if (newGoal) {
@@ -202,16 +208,6 @@ private fun GoalDialog(store: Store, goal: Goal, onDismiss: () -> Unit) {
         shape = MaterialTheme.shapes.extraLargeIncreased,
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_close)) } },
-        dismissButton = {
-            TextButton(
-                onClick = {
-                    store.removeGoal(goal.id)
-                    onDismiss()
-                },
-            ) {
-                Text(stringResource(R.string.goals_delete))
-            }
-        },
         title = {
             Text(
                 text = goal.name,
@@ -239,6 +235,18 @@ private fun GoalDialog(store: Store, goal: Goal, onDismiss: () -> Unit) {
                     }
                 }
                 GhostButton(label = stringResource(R.string.goals_add), onClick = { adding = true })
+                Spacer(Modifier.height(4.dp))
+                TextButton(
+                    onClick = {
+                        store.removeGoal(goal.id)
+                        onDismiss()
+                    },
+                    colors = ButtonDefaults.textButtonColors(
+                        contentColor = MaterialTheme.colorScheme.error,
+                    ),
+                ) {
+                    Text(stringResource(R.string.goals_delete))
+                }
             }
         },
     )
