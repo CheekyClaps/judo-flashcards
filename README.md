@@ -27,25 +27,31 @@ the techniques you don't know yet.
 
 ## Status
 
-v1 app built and running on device (Pixel 8a, Android 17). Kotlin + Jetpack
-Compose + Material 3 Expressive, the Dirty Sets theme and component set
+Beta **v0.4.0**, built and running on device (Pixel 8a, Android 17). Kotlin +
+Jetpack Compose + Material 3 Expressive, the Dirty Sets theme and component set
 (`docs/ui-style.md`). No backend: the deck ships in the APK, progress and test
 history live in one JSON file in app-private storage.
 
-What's in v1:
+What's in the beta:
 
-- **Home** — progress (known / 112), per-category breakdown, quick start.
-- **Flashcards** — deck per belt (cumulative, JBN mapping) or all belts, plus a
-  category filter; tap to flip (meaning → kanji/romaji + a fact); "still
-  learning" / "got it" marks cards.
-- **Reference** — all 112 cards, filterable by belt, category and old-school
-  (leg grabs / banned / retired); opening a card shows the knowledge panel.
+- **Home** — progress (known / 112), a did-you-know section (top-15 throws by
+  weight class, legends, grip fighting), sensei goals (up to 5 checklists), and
+  theme / language / credits.
+- **Flashcards** — deck per belt (cumulative, JBN mapping) plus a distinct 1e-dan
+  deck for the waza beyond the kyu exams, a category filter, skip-known and
+  shuffle; tap to flip (picture → kanji/romaji + a fact).
+- **Reference** — all 112 cards with search, multi-select categories, belt and
+  1e-dan filters and old-school (leg grabs / banned / retired); a card shows the
+  knowledge panel, legend examples and Wikipedia / YouTube links.
 - **Test** — multiple choice, 15 / 50 / 100 questions, belt-scoped, with
   per-belt grading and a review list of the ones you missed.
+- **Goals** — a named checklist per colour band (a preselection you can toggle),
+  a searchable move list, and extend / delete.
 
 Data: 112 cards = 68 nage-waza (5 Gokyo groups + 8 habukareta + 20 shinmeisho),
 32 katame-waza, 5 ukemi, 7 kata. Belt mapping from `docs/grading.md` (JBN kyu
-exam guidelines), guarded by unit tests in `app/src/test/`.
+exam guidelines); waza the kyu exams never ask for are graded 1e dan (the
+beyond-kyu study set). Guarded by unit tests in `app/src/test/`.
 
 Next steps:
 

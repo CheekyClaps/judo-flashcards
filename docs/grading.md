@@ -113,6 +113,19 @@ From JBN/club teaching material — throws are grouped by how they work:
 | opofferen | sacrificing | tomoe-nage, sumi-gaeshi (sutemi-waza) |
 | tillen | lifting | tsuri-goshi, kata-guruma |
 
+## Dan grades (1e dan and up)
+
+The JBN dan exam is not "everything the kyu exams skip". It is a fixed technical
+programme — nage-waza themes, osaekomi / shime / kansetsu-waza and situational
+ne-waza — plus one kata for 1e dan (two for 2e, three for 3e), examined by a
+district committee; competition points can exempt the kata part. That list
+overlaps heavily with kyu techniques: it is a mastery demonstration.
+
+The app's 1e-dan (black) deck is therefore **not** the JBN exam list. It is the
+*beyond-kyu study set*: the waza the kyu exams never ask for (advanced Gokyo
+throws, the remaining ground waza and the kata), shown as a deck distinct from
+the cumulative kyu decks.
+
 ## App implications
 
 - The **JBN grade path** view maps every technique to the belt where it first
