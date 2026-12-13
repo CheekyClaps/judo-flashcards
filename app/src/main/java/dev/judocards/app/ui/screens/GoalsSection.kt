@@ -1,5 +1,6 @@
 package dev.judocards.app.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -13,6 +14,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.LinearProgressIndicator
@@ -29,6 +31,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -260,16 +263,20 @@ private fun GoalDialog(store: Store, goal: Goal, onDismiss: () -> Unit) {
                     modifier = Modifier.fillMaxWidth(),
                 )
                 Spacer(Modifier.height(4.dp))
-                TextButton(
+                Button(
                     onClick = {
                         store.removeGoal(goal.id)
                         onDismiss()
                     },
-                    colors = ButtonDefaults.textButtonColors(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = MaterialTheme.shapes.largeIncreased,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color.Transparent,
                         contentColor = MaterialTheme.colorScheme.error,
                     ),
+                    border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.error),
                 ) {
-                    Text(stringResource(R.string.goals_delete))
+                    Text(stringResource(R.string.goals_delete), fontWeight = FontWeight.Bold)
                 }
             }
         },

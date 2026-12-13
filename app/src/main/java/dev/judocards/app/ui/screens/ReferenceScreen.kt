@@ -59,8 +59,8 @@ import dev.judocards.app.ui.meaningText
 
 private val refBelts = listOf(Belt.NONE, Belt.YELLOW, Belt.ORANGE, Belt.GREEN, Belt.BLUE, Belt.BROWN)
 
-/** Dan degrees offered in the reference belt filter (1e–3e dan). */
-private val refDans = listOf(1, 2, 3)
+/** Dan degrees offered in the reference belt filter (1e dan only). */
+private val refDans = listOf(1)
 
 @Composable
 fun ReferenceScreen(store: Store, modifier: Modifier = Modifier) {
@@ -69,16 +69,16 @@ fun ReferenceScreen(store: Store, modifier: Modifier = Modifier) {
 
     var belt by remember { mutableStateOf(Belt.NONE) }
     var dan by remember { mutableStateOf(0) }
-    var category by remember { mutableStateOf<Category?>(null) }
+    var categories by remember { mutableStateOf(setOf<Category>()) }
     var oldSchool by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
     var selected by remember { mutableStateOf<Technique?>(null) }
 
-    val results = remember(belt, dan, category, oldSchool, query) {
+    val results = remember(belt, dan, categories, oldSchool, query) {
         Techniques.all
             .filter { t ->
                 if (oldSchool && !t.isOldSchool) return@filter false
-                if (category != null && t.category != category) return@filter false
+                if (categories.isNotEmpty() && t.category !in categories) return@filter false
                 // Dan grades aren't a technique attribute: a black belt's
                 // reference is the whole catalog. Kyu grades filter cumulatively.
                 if (dan == 0 && belt != Belt.NONE && (t.belt.rank < 0 || t.belt.rank > belt.rank)) {
@@ -141,22 +141,25 @@ fun ReferenceScreen(store: Store, modifier: Modifier = Modifier) {
             item {
                 FilterChip(
                     label = stringResource(R.string.belt_all),
-                    selected = category == null && !oldSchool,
-                    onClick = { category = null; oldSchool = false },
+                    selected = categories.isEmpty() && !oldSchool,
+                    onClick = { categories = emptySet(); oldSchool = false },
                 )
             }
             items(Category.entries) { c ->
                 FilterChip(
                     label = c.label,
-                    selected = category == c,
-                    onClick = { category = if (category == c) null else c; oldSchool = false },
+                    selected = c in categories,
+                    onClick = {
+                        categories = if (c in categories) categories - c else categories + c
+                        oldSchool = false
+                    },
                 )
             }
             item {
                 FilterChip(
                     label = stringResource(R.string.ref_old_school),
                     selected = oldSchool,
-                    onClick = { oldSchool = !oldSchool; if (oldSchool) category = null },
+                    onClick = { oldSchool = !oldSchool; if (oldSchool) categories = emptySet() },
                 )
             }
         }
