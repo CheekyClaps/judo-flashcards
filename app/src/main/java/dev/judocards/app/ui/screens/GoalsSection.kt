@@ -106,7 +106,11 @@ fun GoalsSection(store: Store, modifier: Modifier = Modifier) {
             }
         }
         if (state.goals.size < MAX_GOALS) {
-            GhostButton(label = stringResource(R.string.goals_new), onClick = { newGoal = true })
+            GhostButton(
+                label = stringResource(R.string.goals_new),
+                onClick = { newGoal = true },
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
     }
 
