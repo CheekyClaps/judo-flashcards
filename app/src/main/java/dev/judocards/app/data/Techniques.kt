@@ -3,7 +3,7 @@ package dev.judocards.app.data
 /**
  * The deck. Built from docs/techniques.md (Kodokan 100 waza + ukemi + kata) and
  * docs/grading.md (JBN belt mapping). Belt = the first JBN grade that requires
- * the technique; Belt.NONE means the kyu exams never ask for it.
+ * the technique; waza the kyu exams never ask for default to 1e dan (black).
  *
  * Facts are limited to what the docs could verify (name meanings, rule history).
  * No invented history.
@@ -17,7 +17,7 @@ object Techniques {
         meaning: String,
         category: Category,
         group: String,
-        belt: Belt = Belt.NONE,
+        belt: Belt = Belt.BLACK,
         flags: Set<TechFlag> = emptySet(),
         fact: String? = null,
     ) = Technique(id, romaji, kanji, meaning, category, group, belt, flags, fact)

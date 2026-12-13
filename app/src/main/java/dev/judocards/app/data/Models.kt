@@ -3,10 +3,11 @@ package dev.judocards.app.data
 import kotlinx.serialization.Serializable
 
 /**
- * JBN belt ladder. `rank` increases as a judoka advances, so a deck for belt X
- * is every technique whose belt rank is <= X's rank (cumulative — exactly what
- * a student at that grade is expected to know). [Belt.NONE] is for techniques
- * the kyu exams never ask for: advanced, retired, forbidden, or kata-only waza.
+ * JBN belt ladder. `rank` increases as a judoka advances, so a kyu deck for belt
+ * X is every technique whose belt rank is <= X's rank (cumulative — what a
+ * student at that grade is expected to know). The 1e dan (black) deck is the set
+ * of techniques graded at that dan — the waza beyond the kyu exams — and is not
+ * cumulative. [Belt.NONE] is only the "all belts" filter sentinel.
  */
 @Serializable
 enum class Belt(
@@ -69,6 +70,8 @@ data class DeckFilter(
     fun matches(t: Technique): Boolean {
         if (oldSchoolOnly && !t.isOldSchool) return false
         if (category != null && t.category != category) return false
+        // 1e dan is its own deck: the waza graded at that dan, not cumulative.
+        if (belt == Belt.BLACK) return t.belt == Belt.BLACK
         if (belt != Belt.NONE && (t.belt.rank < 0 || t.belt.rank > belt.rank)) return false
         return true
     }

@@ -51,8 +51,8 @@ import dev.judocards.app.ui.factText
 import dev.judocards.app.ui.meaningText
 import dev.judocards.app.ui.theme.Judo
 
-/** Belts that actually have techniques in the deck (white/black are empty). */
-private val deckBelts = listOf(Belt.NONE, Belt.YELLOW, Belt.ORANGE, Belt.GREEN, Belt.BLUE, Belt.BROWN)
+/** Belts that have techniques in the deck (white is empty). */
+private val deckBelts = listOf(Belt.NONE, Belt.YELLOW, Belt.ORANGE, Belt.GREEN, Belt.BLUE, Belt.BROWN, Belt.BLACK)
 
 @Composable
 private fun beltLabel(belt: Belt): String =
@@ -73,7 +73,13 @@ fun CardsScreen(store: Store, modifier: Modifier = Modifier) {
     val deck = remember(belt, category) {
         Techniques.all.filter { t ->
             if (category != null && t.category != category) return@filter false
-            if (belt != Belt.NONE && (t.belt.rank < 0 || t.belt.rank > belt.rank)) return@filter false
+            // 1e dan is its own deck (the waza beyond the kyu exams); kyu decks
+            // are cumulative.
+            if (belt == Belt.BLACK) {
+                if (t.belt != Belt.BLACK) return@filter false
+            } else if (belt != Belt.NONE && (t.belt.rank < 0 || t.belt.rank > belt.rank)) {
+                return@filter false
+            }
             true
         }.shuffled()
     }

@@ -61,6 +61,17 @@ class TechniquesTest {
     }
 
     @Test
+    fun blackBeltDeckIsTheBeyondKyuTechniques() {
+        val black = Techniques.all.filter { DeckFilter(belt = Belt.BLACK).matches(it) }
+        // The 1e dan deck is exactly the techniques graded black, never a kyu waza.
+        assertEquals(Techniques.all.count { it.belt == Belt.BLACK }, black.size)
+        assertTrue(black.none { it.belt.rank in 0..5 })
+        // Kyu decks never include the 1e dan waza.
+        val brown = Techniques.all.filter { DeckFilter(belt = Belt.BROWN).matches(it) }
+        assertTrue(brown.none { it.belt == Belt.BLACK })
+    }
+
+    @Test
     fun oldSchoolFilterFindsLegGrabsAndBannedWaza() {
         val oldSchool = Techniques.all.filter { it.isOldSchool }
         assertTrue(oldSchool.any { it.id == "kuchiki-taoshi" })

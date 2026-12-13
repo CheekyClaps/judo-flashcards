@@ -79,9 +79,11 @@ fun ReferenceScreen(store: Store, modifier: Modifier = Modifier) {
             .filter { t ->
                 if (oldSchool && !t.isOldSchool) return@filter false
                 if (categories.isNotEmpty() && t.category !in categories) return@filter false
-                // Dan grades aren't a technique attribute: a black belt's
-                // reference is the whole catalog. Kyu grades filter cumulatively.
-                if (dan == 0 && belt != Belt.NONE && (t.belt.rank < 0 || t.belt.rank > belt.rank)) {
+                // The 1e dan chip shows the waza graded at that dan; kyu belts
+                // filter cumulatively.
+                if (dan > 0) {
+                    if (t.belt != Belt.BLACK) return@filter false
+                } else if (belt != Belt.NONE && (t.belt.rank < 0 || t.belt.rank > belt.rank)) {
                     return@filter false
                 }
                 query.isBlank() ||
